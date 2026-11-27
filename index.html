@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadro de Investigação</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#231a12; --red:#8f1016; --L:1;
+  /* ruído fino */
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  /* papel: relevo de fibra */
+  --paperTex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='4' seed='2' stitchTiles='stitch'/><feDiffuseLighting lighting-color='white' surfaceScale='.9' diffuseConstant='1.05'><feDistantLight azimuth='45' elevation='62'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+  /* manchas de envelhecimento */
+  --age:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  1.1 0 0 0 -.5'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  /* cortiça: relevo granulado + poros */
+  --corkTex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='c' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.45' numOctaves='4' seed='4' stitchTiles='stitch'/><feDiffuseLighting lighting-color='white' surfaceScale='4' diffuseConstant='1.1'><feDistantLight azimuth='225' elevation='42'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>");
+  --corkPits:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='k'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .16  0 0 0 0 .08  0 0 0 0 .03  9 0 0 0 -5.4'/></filter><rect width='100%' height='100%' filter='url(%23k)'/></svg>");
+  --corkBlot:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' seed='12' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .78  0 0 0 0 .55  0 0 0 0 .3  1.6 0 0 0 -.75'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
+  /* parede de reboco */
+  --wallTex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512'><filter id='w' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='7' seed='3' stitchTiles='stitch'/><feDiffuseLighting lighting-color='white' surfaceScale='3.2' diffuseConstant='1'><feDistantLight azimuth='235' elevation='36'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");
+  --wallStain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.004 .012' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .05  1.5 0 0 0 -.62'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
+  --wallStreak:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='.05 .003' numOctaves='3' seed='21' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .08  0 0 0 0 .06  0 0 0 0 .04  1.3 0 0 0 -.68'/></filter><rect width='100%' height='100%' filter='url(%23r)'/></svg>");
+  /* madeira (veios) */
+  --woodH:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='120'><filter id='h'><feTurbulence type='fractalNoise' baseFrequency='.004 .22' numOctaves='4' seed='2' stitchTiles='stitch'/><feColorMatrix values='.55 0 0 0 .1  .34 0 0 0 .05  .18 0 0 0 .02  0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23h)'/></svg>");
+  --woodV:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='600'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='.22 .004' numOctaves='4' seed='8' stitchTiles='stitch'/><feColorMatrix values='.55 0 0 0 .1  .34 0 0 0 .05  .18 0 0 0 .02  0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23v)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050403}
+body{overflow:hidden;color:var(--ink);font-family:'Special Elite',monospace;cursor:none}
+
+/* ---------- CENA 3D ---------- */
+.viewport{position:fixed;inset:0;perspective:640px;perspective-origin:50% 45%;overflow:hidden}
+.stage{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;transition:filter .7s}
+body.focus .stage{filter:blur(4px) brightness(.7)}
+
+.wall{position:absolute;inset:-40%;transform:translateZ(-45px);
+  background:var(--wallStreak), var(--wallStain), var(--wallTex), #5b5243;
+  background-size:600px 600px, 900px 900px, 512px 512px, auto;
+  background-blend-mode:normal, normal, multiply, normal;}
+.walllight{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 30% 40% at 45% 36%, rgba(255,205,140,.16), transparent 70%)}
+
+.board{position:absolute;left:50%;top:47%;width:min(1100px,82vw);height:min(660px,72vh);
+  transform:translate(-50%,-50%);transform-style:preserve-3d;}
+.shadowboard{position:absolute;inset:-34px;background:rgba(0,0,0,.8);filter:blur(22px);transform:translate3d(14px,22px,-42px)}
+/* fio de pendurar o quadro, preso num prego na parede */
+.hangwire{position:absolute;left:50%;top:-90px;width:2px;height:0;transform-style:preserve-3d;transform:translateZ(-20px)}
+.hangwire i{position:absolute;top:0;width:1.5px;height:110px;background:linear-gradient(#999,#555);transform-origin:50% 0}
+.hangwire i:nth-child(1){transform:rotate(58deg)}.hangwire i:nth-child(2){transform:rotate(-58deg)}
+.hangwire b{position:absolute;left:-5px;top:-5px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#666 60%,#222)}
+/* mesa de madeira embaixo do quadro (plano deitado indo em direção à câmera) */
+.desk{position:absolute;left:-40%;right:-40%;top:calc(47% + min(330px,36vh) + 60px);height:520px;
+  transform-origin:50% 0;transform:translateZ(-45px) rotateX(90deg);transform-style:preserve-3d;
+  background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.15) 30%,rgba(0,0,0,.35)), var(--woodH), #3a2614;
+  background-size:auto, 900px 140px, auto}
+.desk > *{position:absolute;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.desk .dp{background:var(--age), var(--paperTex), #ddd2b8;background-blend-mode:normal,multiply,normal}
+.desk .folder{background:linear-gradient(#c9a86a,#b08f55);border-radius:2px 6px 2px 2px}
+.desk .pen{height:6px;border-radius:3px;background:linear-gradient(#333,#0d0d0d 60%,#2a2a2a)}
+.desk .ring{border-radius:50%;border:4px solid rgba(60,30,10,.4);box-shadow:none;background:none}
+/* arquivos em cima da mesa */
+.desk .archive{width:300px;height:210px;cursor:pointer;box-shadow:none;transition:transform .35s cubic-bezier(.3,1.4,.5,1), filter .35s}
+.desk .archive:hover{transform:scale(1.05);filter:drop-shadow(0 0 .6px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 0 12px rgba(255,240,215,.22))}
+.archive .af{position:absolute;inset:0;border-radius:3px 8px 4px 4px;
+  background:var(--age), var(--paperTex), linear-gradient(160deg,#dcbf86,#c9a668 55%,#b38f52);background-blend-mode:normal,multiply,normal;
+  box-shadow:4px 8px 14px rgba(0,0,0,.6), inset 0 0 16px rgba(90,60,20,.25)}
+.archive .af i{position:absolute;top:-20px;width:96px;height:22px;border-radius:7px 7px 0 0;background:inherit;background-blend-mode:inherit;
+  font-family:'Caveat';font-weight:700;font-style:normal;font-size:16px;color:#2a2620;text-align:center;line-height:24px;box-shadow:inset 0 2px 0 rgba(255,240,200,.3)}
+.archive .a3{transform:translate(18px,-16px) rotate(4deg);filter:brightness(.82)} .archive .a3 i{right:14px}
+.archive .a2{transform:translate(8px,-8px) rotate(-3deg);filter:brightness(.9)}  .archive .a2 i{left:110px}
+.archive .a1 i{left:14px}
+.archive .a1 b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);border:3px solid rgba(150,25,25,.75);color:rgba(150,25,25,.75);
+  font-family:'Special Elite';font-weight:normal;font-size:22px;letter-spacing:5px;padding:3px 12px;mix-blend-mode:multiply}
+
+/* seta quase translúcida: dá pra descer até a mesa */
+.scrollhint{position:fixed;left:50%;bottom:16px;z-index:30;width:46px;height:30px;margin-left:-23px;cursor:pointer;opacity:.28;transition:opacity .3s, transform .5s;
+  animation:bob 2.2s ease-in-out infinite}
+.scrollhint:hover{opacity:.65}
+.scrollhint::before,.scrollhint::after{content:"";position:absolute;top:8px;width:26px;height:3px;border-radius:2px;background:#f1e4c8}
+.scrollhint::before{left:2px;transform:rotate(28deg)} .scrollhint::after{right:2px;transform:rotate(-28deg)}
+.scrollhint.up{bottom:auto;top:16px;transform:rotate(180deg)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 6px}}
+body.reading .scrollhint, body.focus .scrollhint{opacity:0;pointer-events:none}
+
+/* ===== escolha de pasta + dossiê ===== */
+/* fundo só escurece (sem blur na cena), então a mesa continua lá atrás em 3D */
+.dossier{position:fixed;inset:0;z-index:7;display:none;cursor:default;
+  background:radial-gradient(ellipse 75% 70% at 50% 52%, rgba(10,7,4,.08), rgba(0,0,0,.5));transition:background .6s}
+.dossier.on{display:block}
+.dossier.leaving{background:transparent}
+.pick{position:absolute;inset:0;perspective:750px;perspective-origin:50% 45%}
+.pick .ptitle{position:absolute;left:0;right:0;top:9%;text-align:center;font-family:'Caveat';font-size:clamp(24px,3vw,34px);color:rgba(240,225,195,.75);transition:opacity .5s}
+/* pasta 3D: capa de trás com aba, folhas aparecendo, capa da frente e bordas com espessura */
+.pick .pf{position:absolute;left:50%;top:52%;width:clamp(150px,19vw,210px);aspect-ratio:.78;transform-style:preserve-3d;cursor:pointer;will-change:transform}
+.pf > div{position:absolute}
+.pf .pback{inset:0;transform:translateZ(-10px);border-radius:4px 10px 5px 5px;
+  background:var(--paperTex), linear-gradient(160deg,#b9975c,#a07d43);background-blend-mode:multiply,normal;box-shadow:0 0 0 1px rgba(60,40,10,.3)}
+.pf .ptab{left:12%;top:-24px;width:48%;height:26px;transform:translateZ(-10px);border-radius:8px 8px 0 0;
+  background:var(--paperTex), linear-gradient(#cdb07a,#b9975c);background-blend-mode:multiply,normal;box-shadow:inset 0 2px 0 rgba(255,240,200,.35)}
+.pf .ptab span{position:absolute;inset:4px 8px;background:#f1ead7;font-family:'Caveat';font-weight:700;font-size:15px;color:#2a2620;text-align:center;line-height:18px}
+.pf .ppaper{left:5%;right:7%;top:-10px;height:55%;transform:translateZ(-6px) rotate(-1.5deg);
+  background:repeating-linear-gradient(transparent 0 9px, rgba(70,110,160,.25) 9px 10px), #f3ecdb;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pf .ppaper.b{left:9%;right:4%;top:-6px;transform:translateZ(-4px) rotate(1.2deg);background:#ece4cf}
+.pf .pfront{inset:0;border-radius:4px 10px 5px 5px;transform:translateZ(0);
+  background:var(--age), var(--paperTex), linear-gradient(160deg,#dcbf86,#c9a668 55%,#b38f52);background-blend-mode:normal,multiply,normal;
+  box-shadow:inset 0 0 20px rgba(90,60,20,.28), 0 0 0 1px rgba(60,40,10,.25);transition:box-shadow .3s}
+.pf .pfront .lbl{position:absolute;left:12%;right:12%;top:38%;padding:8px 0;background:#efe7d1;text-align:center;font-family:'Caveat';font-weight:700;font-size:clamp(24px,2.5vw,33px);color:#22201c;transform:rotate(-2deg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.pf .pfront .you{position:absolute;left:0;right:0;bottom:15%;text-align:center;font-family:'Caveat';font-size:20px;color:rgba(40,30,20,.7)}
+.pf .pfront .str{position:absolute;right:-5px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d9c3a0,#8a6e48);box-shadow:1px 2px 3px rgba(0,0,0,.5)}
+/* bordas (espessura da pasta) */
+.pf .edge{background:linear-gradient(90deg,#8a6a35,#b9975c 50%,#7a5c2c)}
+.pf .er{top:4px;bottom:4px;right:-5px;width:10px;transform:translateZ(-5px) rotateY(90deg)}
+.pf .el{top:4px;bottom:4px;left:-5px;width:10px;transform:translateZ(-5px) rotateY(-90deg)}
+.pf .eb{left:4px;right:4px;bottom:-5px;height:10px;transform:translateZ(-5px) rotateX(-90deg);background:linear-gradient(#7a5c2c,#b9975c 50%,#8a6a35)}
+/* sombra flutuando */
+.pf .psh2{left:-10%;right:-10%;top:-5%;bottom:-5%;border-radius:50%;transform:translate3d(18px,40px,-80px);
+  background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.55), transparent 68%);pointer-events:none}
+/* hover: contorno branco leve (sem achatar o 3D) */
+.pf.hov .pfront{box-shadow:inset 0 0 20px rgba(90,60,20,.28), 0 0 0 1.5px rgba(255,255,255,.9), 0 0 16px rgba(255,240,215,.3)}
+.pf.hov .pback,.pf.hov .ptab{box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
+.dclose{position:absolute;top:14px;right:18px;z-index:3;background:none;border:none;color:rgba(240,225,195,.6);font-size:26px;cursor:pointer}
+.dclose:hover{color:#fff}
+
+/* ===== pasta aberta em 3D: capa de trás, folha da direita, capa da frente (vira a página da esquerda) e folha que vira ===== */
+.book{position:absolute;left:50%;top:50%;width:0;height:0;display:none;perspective:1700px;--P:440px;--H:560px}
+.book.on{display:block}
+.bk3d{position:absolute;left:calc(var(--P) * -1);top:calc(var(--H) * -.5);width:calc(var(--P) * 2);height:var(--H);transform-style:preserve-3d;will-change:transform}
+.bk3d > div{position:absolute}
+.manila3{background:var(--age), var(--paperTex), linear-gradient(160deg,#d6b77c,#c09d60 55%,#a8854a);background-blend-mode:normal,multiply,normal}
+/* capa de trás (embaixo da folha da direita) */
+.bbase{left:var(--P);top:-14px;width:calc(var(--P) + 14px);height:calc(var(--H) + 28px);transform:translateZ(-4px);border-radius:2px 10px 10px 2px;
+  box-shadow:0 40px 70px rgba(0,0,0,.7), inset 0 0 26px rgba(80,50,15,.35)}
+.bbase .tabb{position:absolute;right:40px;top:-22px;width:120px;height:24px;border-radius:8px 8px 0 0;background:inherit}
+.rightPg{left:var(--P);top:0;width:var(--P);height:var(--H)}
+/* capa da frente: gira na dobra (lado esquerdo da folha da direita) */
+.cover{left:var(--P);top:-14px;width:calc(var(--P) + 14px);height:calc(var(--H) + 28px);transform-origin:0 50%;transform-style:preserve-3d;
+  transform:translateZ(3px) rotateY(0deg);transition:transform 1.15s cubic-bezier(.45,.05,.2,1)}
+.book.open .cover{transform:translateZ(1px) rotateY(-179.6deg)}
+.cover > div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 10px 10px 2px}
+.cover .cf{box-shadow:inset 0 0 26px rgba(80,50,15,.35)}
+.cover .cf .lbl{position:absolute;left:14%;right:14%;top:40%;padding:12px 0;background:#efe7d1;text-align:center;font-family:'Caveat';font-weight:700;font-size:44px;color:#22201c;transform:rotate(-2deg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.cover .cf .str{position:absolute;right:-6px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d9c3a0,#8a6e48);box-shadow:1px 2px 3px rgba(0,0,0,.5)}
+.cover .cb{transform:rotateY(180deg);border-radius:10px 2px 2px 10px;box-shadow:inset 0 0 26px rgba(80,50,15,.35)}
+.cover .cb .pg{position:absolute;left:14px;right:0;top:14px;bottom:14px}
+/* folha que vira */
+.leaf{left:var(--P);top:0;width:var(--P);height:var(--H);transform-origin:0 50%;transform-style:preserve-3d;display:none}
+.leaf.on{display:block}
+.leaf > .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.leaf > .side.b{transform:rotateY(180deg)}
+.leaf .shade{position:absolute;inset:0;pointer-events:none;opacity:0}
+.leaf .side.f .shade{background:linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,.05) 40%, rgba(255,255,255,.08))}
+.leaf .side.b .shade{background:linear-gradient(270deg, rgba(0,0,0,.45), rgba(0,0,0,.05) 40%, rgba(255,255,255,.08))}
+
+/* folhas */
+.pg{position:relative;width:100%;height:100%;padding:28px 30px 22px;overflow:hidden;
+  background:var(--paperTex), #f2ebd9;background-blend-mode:multiply,normal}
+.pg.l{box-shadow:inset -18px 0 22px -14px rgba(0,0,0,.35), inset 0 0 22px rgba(120,90,50,.2)}
+.pg.r{box-shadow:inset 18px 0 22px -14px rgba(0,0,0,.35), inset 0 0 22px rgba(120,90,50,.2);
+  background:linear-gradient(90deg, transparent 52px, rgba(200,60,60,.35) 52px 53px, transparent 53px),
+    repeating-linear-gradient(transparent 0 33px, rgba(70,110,160,.2) 33px 34px), var(--paperTex), #f3ecdb;
+  background-blend-mode:normal,normal,multiply,normal}
+.pg .owner{font-family:'Special Elite';font-size:12px;letter-spacing:3px;color:#7a6650}
+.pg .pol{width:min(230px,70%);margin:22px auto 0;padding:10px 10px 0;background:#f6f1e4;box-shadow:3px 8px 14px rgba(0,0,0,.35);transform:rotate(-2.5deg)}
+.pg .pol .ph{aspect-ratio:1;background:#2b2620 center 22%/cover;position:relative}
+.pg .pol .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(30,20,10,.35))}
+.pg .pol .nm{font-family:'Caveat';font-weight:700;font-size:30px;text-align:center;padding:4px 0 6px;color:#1d1a2a}
+.pg .tape{position:absolute;left:50%;top:14px;width:90px;height:24px;margin-left:-45px;background:rgba(235,225,190,.6);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:1}
+.pg .head{font-family:'Caveat';font-weight:700;font-size:32px;color:#2a2620;margin:0 0 2px 34px}
+.pg textarea, .pg .ta{display:block;width:calc(100% - 34px);margin-left:34px;height:calc(100% - 92px);resize:none;border:none;outline:none;background:transparent;
+  font-family:'Caveat';font-weight:600;font-size:25px;line-height:34px;color:#1b2c66;cursor:text;padding:0 4px;white-space:pre-wrap;overflow:hidden}
+.pg .ta{cursor:default}
+.pg textarea[readonly]{cursor:default;color:#2d3550}
+.pg textarea::placeholder, .pg .ta.empty{color:rgba(60,60,60,.3)}
+.pg .ro{position:absolute;right:20px;bottom:12px;font-family:'Caveat';font-size:18px;color:rgba(120,40,40,.7)}
+.pg .cnt{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:'Special Elite';font-size:12px;color:#7a6650}
+/* setas e voltar (só aparecem com a pasta aberta) */
+.parr{position:absolute;top:0;width:54px;height:90px;margin-top:-45px;background:none;border:none;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s;z-index:2}
+.book.ready .parr{opacity:.22;pointer-events:auto}
+.book.ready .parr:hover{opacity:.7}
+.parr::before{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;border-left:4px solid #f4e8cc;border-bottom:4px solid #f4e8cc;border-radius:2px}
+.parr.prev{left:calc(var(--P) * -1 - 78px)}.parr.prev::before{transform:translate(-30%,-50%) rotate(45deg)}
+.parr.next{left:calc(var(--P) + 24px)}.parr.next::before{transform:translate(-70%,-50%) rotate(-135deg)}
+.bback{position:absolute;left:calc(var(--P) * -1);top:calc(var(--H) * .5 + 26px);white-space:nowrap;background:none;border:none;color:rgba(240,225,195,.6);font-family:'Caveat';font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+.book.ready .bback{opacity:1;pointer-events:auto}
+.bback:hover{color:#fff}
+.fr{position:absolute;transform:translateZ(1px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.fr.t,.fr.b{left:-26px;right:-26px;height:26px;background:linear-gradient(rgba(255,230,190,.14),rgba(0,0,0,.35)), var(--woodH);background-size:auto,600px 120px}
+.fr.t{top:-26px}.fr.b{bottom:-26px;background:linear-gradient(rgba(255,230,190,.06),rgba(0,0,0,.55)), var(--woodH)}
+.fr.l,.fr.r{top:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(255,230,190,.12),rgba(0,0,0,.4)), var(--woodV);background-size:auto,120px 600px}
+.fr.l{left:-26px}.fr.r{right:-26px;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,.55)), var(--woodV)}
+.cork{position:absolute;inset:0;transform-style:preserve-3d;
+  background:var(--corkPits), var(--corkBlot), var(--corkTex), #a66f3d;
+  background-size:260px 260px, 500px 500px, 320px 320px, auto;
+  background-blend-mode:normal, normal, multiply, normal;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.6), inset 0 8px 16px rgba(0,0,0,.7), inset 0 -2px 6px rgba(0,0,0,.5);}
+.light{position:absolute;inset:0;pointer-events:none;transform:translateZ(.5px);
+  background:radial-gradient(ellipse 50% 60% at 36% 18%, rgba(255,214,150,.22), transparent 62%);}
+
+/* papéis decorativos */
+.scrap{position:absolute;padding:12px 14px;transform-origin:50% 6px;will-change:transform;
+  background:var(--age), var(--paperTex), #e4d9bf;background-blend-mode:normal, multiply, normal;
+  box-shadow:inset 0 0 14px rgba(120,85,40,.25), 0 5px 9px rgba(0,0,0,.5)}
+.scrap .ln{height:4px;background:rgba(30,24,18,.42);margin:7px 0;border-radius:1px;filter:blur(.3px)}
+.scrap.news{background:var(--age), var(--paperTex), #d3cab4;background-blend-mode:normal, multiply, normal}
+.scrap.news .h{height:11px;background:rgba(15,12,10,.72);margin-bottom:10px;filter:blur(.3px)}
+.scrap.news .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scrap.map{background:
+   repeating-linear-gradient(0deg, transparent 0 22px, rgba(60,90,120,.25) 22px 23px),
+   repeating-linear-gradient(90deg, transparent 0 22px, rgba(60,90,120,.25) 22px 23px),
+   radial-gradient(circle at 60% 40%, rgba(143,16,22,.6) 0 5px, transparent 6px), var(--age), var(--paperTex), #dcdfd0;
+   background-blend-mode:normal,normal,normal,normal,multiply,normal}
+.stain{position:absolute;width:90px;height:90px;border-radius:50%;transform:translateZ(.8px);
+  border:5px solid rgba(110,60,20,.28);filter:blur(.6px);box-shadow:inset 0 0 10px rgba(110,60,20,.2)}
+
+/* cartões */
+.card{position:absolute;width:clamp(108px,12.5vw,160px);aspect-ratio:.72;cursor:none;
+  container-type:inline-size;transform-origin:50% 10px;will-change:transform;transform-style:preserve-3d}
+/* o mesmo papel tem frente (foto) e verso (anotações) — é um objeto 3D só */
+.card .inner{position:absolute;inset:0;transform-style:preserve-3d}
+.card .face{box-shadow:none}
+.card.inhand .face{box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.hintb{position:absolute;left:0;right:0;bottom:3cqw;text-align:center;font-size:2.7cqw;letter-spacing:.25cqw;color:#7a6650;opacity:.85}
+.polaroid{position:absolute;inset:0;padding:6.5cqw 6.5cqw 0;
+  background:var(--age), var(--paperTex), linear-gradient(170deg,#f1eadb,#e0d5bc);background-blend-mode:normal, multiply, normal;
+  box-shadow:inset 0 0 10px rgba(120,90,50,.18), 0 9px 13px rgba(0,0,0,.55);}
+.polaroid::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, rgba(255,255,255,.22), transparent 35%, transparent 70%, rgba(0,0,0,.12))}
+.photo{aspect-ratio:1;position:relative;overflow:hidden;background:#2b2620;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.photo::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 40%, #0d0b09 0 17%, transparent 18%),
+    radial-gradient(ellipse 36% 32% at 50% 96%, #0d0b09 0 99%, transparent 100%),
+    radial-gradient(ellipse at 50% 30%, #6d6255, #2e2922 75%);}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:sepia(.18) contrast(1.06) saturate(.9) brightness(.96)}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(30,20,10,.35)), var(--noise);opacity:.85;mix-blend-mode:multiply}
+.photo.has-img::after{opacity:.5}
+.photo .q{position:absolute;inset:0;display:grid;place-items:center;font-family:'Caveat';font-weight:700;
+  font-size:30cqw;color:rgba(236,226,204,.75);transform:translateY(-12%);z-index:1}
+.label{font-family:'Caveat';font-weight:700;font-size:13.5cqw;text-align:center;line-height:1.05;margin-top:4cqw;color:#1d1a2a;opacity:.9;
+  transform:rotate(-1.5deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{position:absolute;right:6cqw;bottom:4cqw;font-size:6cqw;color:#7a6650}
+
+/* fios */
+canvas.ropes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ropeShadow{transform:translateZ(.6px)}
+#ropes{transform:translateZ(27px)}
+
+/* alfinetes 3D (leves: haste + cabeça esférica + sombra) */
+.pins{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.pin3d{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.pin3d > div, .pin3d .tilt > div{position:absolute;left:0;top:0}
+/* o alfinete fica espetado meio torto, como de verdade */
+.pin3d .tilt{width:0;height:0;transform-style:preserve-3d;transform:rotateX(calc(var(--a) * 1deg)) rotateY(calc(var(--b) * 1deg))}
+/* haste: duas tiras cruzadas = aparece de qualquer ângulo */
+.pin3d .ndl{left:-1px;width:2px;transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(90deg,#3f3f3f,#f0f0f0,#555)}
+.pin3d .ndl2{top:-1px;height:2px;transform-origin:0 50%;transform:rotateY(-90deg);background:linear-gradient(#3f3f3f,#e0e0e0,#555)}
+.pin3d .psh{width:20px;height:13px;margin:-5px 0 0 -6px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);transform:translate3d(var(--sx),var(--sy),.4px)}
+/* cabeça esférica: sempre virada pra câmera, então parece uma bolinha de qualquer ângulo */
+.pin3d.map .head{width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;
+  transform:translateZ(31px) rotateY(calc(var(--b) * -1deg)) rotateX(calc(var(--a) * -1deg)) rotateY(calc(var(--cry,0) * -1deg)) rotateX(calc(var(--crx,0) * -1deg));
+  background:radial-gradient(circle at 35% 30%, #fff 0 5%, #ffb0b0 10%, #e0242d 34%, #950b12 66%, #3a0306 100%);
+  box-shadow:inset -2px -3px 4px rgba(0,0,0,.35)}
+.pin3d.map .neck{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;transform:translateZ(23px);background:radial-gradient(circle at 40% 35%,#d33,#4a0508)}
+.pin3d.map .collar{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;transform:translateZ(21px);background:radial-gradient(circle at 40% 35%,#b22,#3a0306)}
+/* tachinha: cabeça chata de latão com espessura (duas camadas) */
+.pin3d.tack .rim{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;transform:translateZ(4.5px);background:#4a3608}
+.pin3d.tack .head{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;transform:translateZ(6.5px);
+  background:radial-gradient(circle at 38% 32%, #fff6cf 0 7%, #e3c46a 18%, #b08a33 45%, #6e5216 75%, #3a2a08 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(60,40,5,.5)}
+.pin3d.tack .dome{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;transform:translateZ(8px);
+  background:radial-gradient(circle at 38% 32%, #fffbe6, #d4b25a 50%, #7a5a18)}
+/* pino: balança, é puxado PRA FRENTE (eixo Z) e depois cai com gravidade */
+.pin3d.popped{animation:pinout 1s forwards}
+@keyframes pinout{
+  0%  {transform:none;animation-timing-function:ease-in-out}
+  14% {transform:translate3d(0,0,5px) rotateZ(10deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  42% {transform:translate3d(0,-6px,90px) rotateZ(-8deg);animation-timing-function:cubic-bezier(.55,0,1,.55)}
+  99% {transform:translate3d(var(--px),600px,70px) rotateX(230deg) rotateZ(var(--rz));visibility:visible}
+  100%{transform:translate3d(var(--px),600px,70px);visibility:hidden}}
+.pin3d.back{animation:pinin .5s cubic-bezier(.3,0,.2,1)}
+@keyframes pinin{0%{transform:translate3d(0,-10px,120px)}72%{transform:translate3d(0,0,-2px)}100%{transform:none}}
+
+/* cone da lâmpada */
+.cone{position:absolute;left:28%;top:-20%;width:1500px;height:1500px;margin-left:-750px;
+  transform:translateZ(140px) rotate(-14deg);transform-origin:50% 0;pointer-events:none;
+  background:radial-gradient(ellipse 50% 75% at 50% 0, rgba(255,210,140,.18), rgba(255,200,120,.05) 55%, transparent 75%);
+  clip-path:polygon(47% 0,53% 0,95% 100%,5% 100%);
+  will-change:transform;animation:sway 11s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateZ(140px) rotate(-15deg)}50%{transform:translateZ(140px) rotate(-12deg)}}
+
+/* escuridão + lanterna */
+#dark{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+/* foco de câmera: nítido onde o mouse mira, leve desfoque no resto (roda na GPU) */
+.dof{position:fixed;inset:0;z-index:5;pointer-events:none;
+  -webkit-backdrop-filter:blur(1.4px);backdrop-filter:blur(1.4px);
+  -webkit-mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%), transparent 0, transparent 15vmin, #000 48vmin);
+          mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%), transparent 0, transparent 15vmin, #000 48vmin)}
+/* lente grande-angular: borda escurecida e levemente borrada, como olho de peixe */
+.fisheye{position:fixed;inset:0;z-index:5;pointer-events:none;
+  -webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);
+  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%, transparent 62%, #000 100%);
+          mask-image:radial-gradient(ellipse 72% 70% at 50% 50%, transparent 62%, #000 100%)}
+.fisheye::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 68% at 50% 50%, transparent 60%, rgba(0,0,0,.35) 85%, rgba(0,0,0,.85) 100%)}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:6;
+  background:radial-gradient(ellipse 80% 75% at 50% 45%, transparent 45%, rgba(0,0,0,.8));}
+#camnoise{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:61}   /* ruído de câmera por cima de tudo, inclusive do login */
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:7;background:var(--noise);opacity:.16;animation:grain .45s steps(4) infinite}
+/* grão claro de filme (aparece também nas partes escuras) */
+.grain2{position:fixed;inset:-50%;pointer-events:none;z-index:7;opacity:.07;animation:grain .38s steps(3) infinite reverse;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .88  2.4 0 0 0 -1.25'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+.lens{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:.5;
+  background:radial-gradient(circle at 70% 30%, rgba(255,255,255,.025), transparent 20%), radial-gradient(circle at 22% 72%, rgba(255,255,255,.02), transparent 14%)}
+
+/* ---------- FICHA ---------- */
+/* "mão": o papel pego fica aqui, ABAIXO da escuridão (a lanterna continua iluminando ele) */
+.hand{position:fixed;inset:0;z-index:3;perspective:1000px;pointer-events:none}
+body.focus .hand{pointer-events:auto}
+.hand .card{position:absolute !important;left:50% !important;top:50% !important}
+.flyer{position:absolute;left:50%;top:50%;transform-style:preserve-3d;display:none;container-type:inline-size}
+.flyer.show{display:block}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 50px 100px rgba(0,0,0,.8)}
+.face.back{transform:rotateY(180deg);padding:9cqw 8cqw;overflow:hidden;
+  background:var(--age), var(--paperTex), linear-gradient(170deg,#efe6d1,#ddd0b4);background-blend-mode:normal, multiply, normal}
+.face.back::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(transparent 0 7.4cqw, rgba(70,110,160,.16) 7.4cqw calc(7.4cqw + 1px));
+  mask:linear-gradient(transparent 26%, #000 26%)}
+.face.back::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 30px rgba(110,75,30,.25);
+  background:radial-gradient(ellipse at 85% 90%, rgba(120,70,20,.18), transparent 40%), linear-gradient(115deg, rgba(255,255,255,.14), transparent 40%)}
+.clip{position:absolute;top:-4cqw;left:9cqw;width:8cqw;height:15cqw;border:1.3cqw solid #9ca4ad;border-bottom:none;border-radius:4cqw 4cqw 0 0}
+.back .top{display:flex;justify-content:space-between;font-size:3.4cqw;letter-spacing:.5cqw;color:#5e4a37;border-bottom:.5cqw solid var(--ink);padding-bottom:2cqw}
+.back .conf{color:var(--red);border:.5cqw solid var(--red);padding:.3cqw 1.6cqw;transform:rotate(-3deg);opacity:.8}
+.back .mid{display:flex;gap:6cqw;align-items:center;margin:6cqw 0 5cqw}
+.back .mug{flex:none;width:30cqw;aspect-ratio:.85;border:2cqw solid #f6f1e5;box-shadow:0 2cqw 4cqw rgba(0,0,0,.35);transform:rotate(-4deg);position:relative;overflow:hidden;
+  background:repeating-linear-gradient(#bdb39d 0 4.5cqw,#a99f88 4.5cqw calc(4.5cqw + 1px))}
+.back .mug::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%, #1a1612 0 19%, transparent 20%),radial-gradient(ellipse 40% 34% at 50% 100%, #1a1612 0 99%, transparent 100%)}
+.back .mug.has-img{background-size:cover;background-position:50% 20%}
+.back .mug.has-img::before{display:none}
+.back .k{font-size:3.4cqw;letter-spacing:.6cqw;color:#6a5440}
+.back h2{font-family:'Caveat';font-weight:700;font-size:13cqw;line-height:.95;color:#1d1a2a;margin:1cqw 0}
+.stat{margin:5.5cqw 0}
+.stat .row{display:flex;justify-content:space-between;align-items:baseline;font-size:4cqw;letter-spacing:.6cqw}
+.stat .val{font-family:'Caveat';font-weight:700;font-size:10cqw;color:#1d1a2a}
+.stat .val small{font-size:5.5cqw;opacity:.6}
+.bar{height:3.6cqw;border:.45cqw solid var(--ink);margin-top:1cqw;position:relative;background:rgba(0,0,0,.05)}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--c);opacity:.85;transition:width 1.2s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask:repeating-linear-gradient(-45deg,#000 0 1.6cqw, rgba(0,0,0,.7) 1.6cqw 3.2cqw)}
+.bar .ticks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px), rgba(0,0,0,.25) calc(10% - 1px) 10%)}
+.nav{position:absolute;left:8cqw;right:8cqw;bottom:7cqw;display:flex;justify-content:space-between}
+.nav button{background:none;border:none;border-bottom:.4cqw solid var(--ink);font-family:inherit;font-size:3.8cqw;cursor:pointer;letter-spacing:.4cqw;color:var(--ink);padding:1cqw 0}
+.nav button:hover{color:var(--red);border-color:var(--red)}
+.close{position:absolute;top:2.5cqw;right:3cqw;background:none;border:none;font-size:6cqw;cursor:pointer;color:#6a5440;font-family:inherit;z-index:2}
+.close:hover{color:var(--red)}
+.content{transition:opacity .25s}
+.content.fade{opacity:0}
+
+.sound{position:fixed;right:16px;bottom:14px;z-index:30;background:rgba(0,0,0,.45);border:1px solid rgba(255,220,170,.2);
+  color:#d8c8ad;font:13px 'Special Elite';padding:7px 12px;border-radius:20px;cursor:pointer}
+.sound:hover{background:rgba(0,0,0,.7)}
+.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;color:rgba(230,215,190,.55);font-size:12px;letter-spacing:2px;transition:opacity 1s;pointer-events:none}
+
+/* ---------- LOGIN: mesa 3D com pasta ---------- */
+.dlog{position:fixed;inset:0;z-index:60;cursor:default;perspective:1100px;perspective-origin:50% 38%;overflow:hidden;background:#070503;
+  transition:transform 1.2s ease, filter 1.2s ease;--zk:1.3}
+.dlog.leaving{transform:scale(1.08);filter:blur(4px)}
+.dlog.reveal{background:transparent;transform:none;filter:none;transition:none}
+.dscene{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.dtable{pointer-events:none}
+.dfolder{pointer-events:auto}
+.dtable{position:absolute;left:50%;top:50%;width:2400px;height:2600px;margin:-1300px 0 0 -1200px;transform-style:preserve-3d;
+  transform:translateY(70px) rotateX(52deg) scale(.95);transition:transform 1.6s cubic-bezier(.6,0,.2,1);
+  /* madeira de verdade: veios nítidos (turbulência), poros, tábuas com tons diferentes, emendas e reflexo do verniz */
+  background:
+    radial-gradient(ellipse 42% 30% at 50% 49%, transparent 28%, rgba(0,0,0,.9) 76%),
+    linear-gradient(100deg, transparent 36%, rgba(255,230,185,.06) 47%, transparent 58%),
+    repeating-linear-gradient(90deg, transparent 0 255px, rgba(0,0,0,.6) 255px 257px, rgba(255,215,160,.07) 257px 258px, transparent 258px 260px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 260px, rgba(0,0,0,.16) 260px 520px, rgba(255,200,140,.05) 520px 780px, rgba(0,0,0,.08) 780px 1040px, rgba(40,15,0,.12) 1040px 1300px),
+    var(--grainFine), var(--woodVeins), var(--woodDesk), #5a3519;
+  background-size:auto,auto,auto,auto,260px 520px,520px 1040px,700px 1400px,auto;
+  background-position:0 0,0 0,0 0,0 0,0 0,130px 300px,0 0,0 0;
+  background-blend-mode:normal,screen,normal,normal,multiply,multiply,normal,normal}
+.dlog.open .dtable{transform:translateY(10px) rotateX(9deg) scale(var(--zk))}
+:root{
+  --woodDesk:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='1200'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.045 .0035' numOctaves='5' seed='17' stitchTiles='stitch'/><feColorMatrix values='.62 0 0 0 .14  .38 0 0 0 .07  .2 0 0 0 .025  0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");
+  /* linhas de veio bem definidas (escuras), seguindo o comprimento da tábua */
+  --woodVeins:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='1040'><filter id='v'><feTurbulence type='turbulence' baseFrequency='.028 .0016' numOctaves='4' seed='23' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .86  3 0 0 0 -.12'/></filter><rect width='100%' height='100%' fill='rgb(150,100,60)'/><rect width='100%' height='100%' filter='url(%23v)'/></svg>");
+  --grainFine:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.5 .012' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  -1.4 0 0 0 1.05'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+}
+/* poça de luz da luminária na mesa (pisca junto) */
+.dtable > .dpool{position:absolute;left:calc(50% - 700px);top:calc(50% - 650px);width:1300px;height:1150px;pointer-events:none;transform:translateZ(.5px);
+  background:radial-gradient(ellipse 42% 44% at 52% 54%, rgba(255,214,140,.34), rgba(255,190,110,.12) 55%, transparent 78%)}
+/* foco da câmera no login: nítido onde o mouse está, desfoque periódico */
+.ddof{position:absolute;inset:0;z-index:3;pointer-events:none;
+  -webkit-backdrop-filter:blur(1.6px);backdrop-filter:blur(1.6px);
+  -webkit-mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%), transparent 0, transparent 14vmin, #000 46vmin);
+          mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,50%), transparent 0, transparent 14vmin, #000 46vmin)}
+.ddefocus{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;-webkit-backdrop-filter:blur(3.2px);backdrop-filter:blur(3.2px)}
+.dlog.leaving .ddof,.dlog.leaving .ddefocus{display:none}
+.dlog::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 50% 45%, transparent 55%, rgba(0,0,0,.65))}
+.dblack{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.1s ease;z-index:5}
+.dlog.leaving .dblack{opacity:1}
+.dlog.reveal .dblack{opacity:0;transition:opacity 1.8s ease}
+
+/* objetos em cima da mesa */
+.dtable > .obj{position:absolute;transform:translateZ(1px)}
+/* lápis 3D: prisma sextavado deitado na mesa */
+/* invólucro "achatado" com perspectiva própria: o lápis é 3D por dentro, mas pra mesa conta como uma peça só (não corta a mesa) */
+.pwrap{position:absolute;width:0;height:0;transform-style:flat;perspective:520px;transform:translateZ(1px) rotate(-62deg)}
+.pencil3d{position:absolute;width:0;height:0;transform-style:preserve-3d;transform:translateX(-115px) rotateX(-38deg)}
+.pencil3d > div{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.pencil3d .fc{position:absolute;backface-visibility:visible}
+.pshadowP{position:absolute;left:-150px;top:-6px;width:290px;height:14px;border-radius:8px;background:rgba(0,0,0,.6);filter:blur(4px);pointer-events:none;transform:translate(8px,11px)}
+.dpencil{width:270px;height:13px;border-radius:2px 6px 6px 2px;
+  background:linear-gradient(90deg,#2b2b2b 0 14px,#e8d9b0 14px 30px,transparent 30px), linear-gradient(#f6c94a,#e0a722 45%,#b37c12 55%,#e9b437);
+  box-shadow:4px 8px 8px rgba(0,0,0,.55)}
+.dpencil::after{content:"";position:absolute;left:-30px;top:0;border-right:30px solid #d9b98a;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
+.dpencil::before{content:"";position:absolute;right:-12px;top:1px;width:14px;height:11px;border-radius:0 4px 4px 0;background:linear-gradient(#d36b6b,#a54444)}
+.dring{width:110px;height:110px;border-radius:50%;border:6px solid rgba(70,35,10,.35);filter:blur(.6px)}
+.dphoto{width:150px;height:190px;background:var(--paperTex), #e9e3d6;background-blend-mode:multiply;box-shadow:3px 8px 12px rgba(0,0,0,.6)}
+.deraser{width:56px;height:28px;border-radius:5px;background:linear-gradient(#f0b8b0,#d98a80);box-shadow:3px 6px 8px rgba(0,0,0,.55)}
+
+/* pasta */
+.dfolder{position:absolute;left:50%;top:50%;width:340px;height:460px;margin:-230px 0 0 -170px;transform-style:preserve-3d;cursor:pointer;
+  transform:translateZ(2px);transition:transform .35s cubic-bezier(.3,1.4,.5,1), filter .35s}
+.dfolder:not(.opened):hover{transform:translateZ(2px) scale(1.04);
+  filter:drop-shadow(0 0 .6px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 0 12px rgba(255,240,215,.22))}
+.dfolder.opened{cursor:default}
+.manila{background:var(--age), var(--paperTex), linear-gradient(160deg,#dcbf86,#c9a668 55%,#b38f52);background-blend-mode:normal,multiply,normal}
+.fback{position:absolute;inset:0;border-radius:3px 8px 4px 4px;box-shadow:10px 22px 30px rgba(0,0,0,.65), inset 0 0 18px rgba(90,60,20,.25)}
+.ftab{position:absolute;right:34px;top:-24px;width:120px;height:28px;border-radius:8px 8px 0 0;box-shadow:inset 0 2px 0 rgba(255,240,200,.3)}
+.ftab span{position:absolute;inset:4px 10px;background:#f1ead7;font-family:'Caveat';font-weight:700;font-size:16px;color:#2a2620;text-align:center;line-height:18px}
+.fcover{position:absolute;inset:0;transform-origin:0 50%;transform:translateZ(4px);transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.5,0,.2,1)}
+.dfolder.opened .fcover{transform:translateZ(4px) rotateY(-177deg)}
+.fcover .face2{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px 8px 4px 4px}
+.fcover .out{box-shadow:inset 0 0 22px rgba(90,60,20,.3), 2px 3px 6px rgba(0,0,0,.35)}
+.fcover .in{transform:rotateY(180deg);background:var(--age), var(--paperTex), linear-gradient(200deg,#e3cb98,#cdb07a);background-blend-mode:normal,multiply,normal;box-shadow:inset 0 0 26px rgba(90,60,20,.25)}
+.fstamp{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-11deg);border:3px solid rgba(160,25,25,.75);color:rgba(160,25,25,.75);
+  font-family:'Special Elite';font-size:28px;letter-spacing:4px;padding:4px 14px;mix-blend-mode:multiply;opacity:.85}
+.flabel{position:absolute;left:34px;right:34px;bottom:46px;height:48px;background:#efe7d1;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);
+  font-family:'Caveat';font-weight:700;font-size:28px;color:#2a2620;display:flex;align-items:center;justify-content:center;transform:rotate(-1deg)}
+.fstring{position:absolute;right:-6px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d9c3a0,#8a6e48);box-shadow:1px 2px 3px rgba(0,0,0,.5)}
+
+/* folha dentro da pasta (formulário manuscrito) */
+.fsheet{position:absolute;left:14px;top:16px;right:12px;bottom:12px;transform:translateZ(1px);padding:38px 22px 20px 0;
+  background:
+    linear-gradient(90deg, transparent 44px, rgba(200,60,60,.4) 44px 45px, transparent 45px),
+    repeating-linear-gradient(transparent 0 33px, rgba(70,110,160,.22) 33px 34px),
+    radial-gradient(ellipse 60% 40% at 80% 90%, rgba(150,110,50,.12), transparent 70%), var(--paperTex), #f3ecdb;
+  background-blend-mode:normal,normal,normal,multiply,normal;
+  box-shadow:2px 3px 8px rgba(0,0,0,.35), inset 0 0 20px rgba(120,90,50,.18)}
+.fsheet .clipp{position:absolute;left:60px;top:-14px;width:18px;height:52px;border:3px solid #9aa1a8;border-radius:9px;border-bottom-color:transparent;box-shadow:1px 2px 2px rgba(0,0,0,.35)}
+.htitle{font-family:'Caveat';font-weight:700;font-size:34px;color:#2a2620;margin:0 0 6px 56px;transform:rotate(-1.5deg)}
+.hl{display:block;font-family:'Caveat';font-weight:600;font-size:26px;color:#3a352c;margin:12px 0 0 56px}
+.hw{display:block;width:calc(100% - 66px);margin:0 0 0 56px;background:transparent;border:none;border-bottom:1.5px solid rgba(40,40,40,.4);
+  font-family:'Caveat';font-weight:700;font-size:30px;color:#1b2c66;padding:0 6px;outline:none;caret-color:#1b2c66;cursor:text;letter-spacing:1px}
+.hw:focus{border-bottom-color:rgba(27,44,102,.8)}
+.hw::placeholder{color:rgba(60,60,60,.28);font-weight:600}
+.hw:disabled{pointer-events:none}
+.herr{height:34px;margin:6px 0 0 60px;font-family:'Caveat';font-weight:700;font-size:28px;color:#b3121b;transform:rotate(-4deg);opacity:0;transition:opacity .3s}
+.herr.on{opacity:1}
+.fbtn{margin:6px 0 0 56px;font-family:'Special Elite',monospace;font-size:15px;letter-spacing:4px;padding:9px 26px;background:#2a2118;color:#eadbbd;border:none;cursor:pointer;
+  box-shadow:0 3px 6px rgba(0,0,0,.35);transition:background .25s, transform .15s}
+.fbtn:hover{background:#3d3024}
+.fbtn:active{transform:translateY(1px)}
+.fsheet.shake{animation:sshake .45s}
+@keyframes sshake{0%,100%{transform:translateZ(1px)}20%{transform:translateZ(1px) translateX(-8px) rotate(-1deg)}45%{transform:translateZ(1px) translateX(7px) rotate(1deg)}70%{transform:translateZ(1px) translateX(-4px)}}
+.dhint{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:4;font-family:'Caveat';font-size:22px;color:rgba(235,215,180,.45);pointer-events:none;transition:opacity .6s}
+.dlog.open .dhint{opacity:0}
+
+.agent{position:fixed;left:16px;bottom:14px;z-index:30;font-size:12px;letter-spacing:3px;color:rgba(224,200,160,.5);white-space:pre}
+.agent.cloud{cursor:pointer}.agent.cloud:hover{color:rgba(255,235,200,.9)}
+
+@media (max-width:700px){
+  body{overflow-y:auto;cursor:default}
+  .viewport{position:relative;min-height:100vh;perspective:none;overflow:visible}
+  .stage{position:relative;transform:none !important}
+  .wall,.cone,.scrap,.stain,.ropes,.pins,.light,.fr,.shadowboard,#dark,.dof,.fisheye,.desk,.hangwire{display:none}
+  .board{position:relative;left:auto;top:auto;transform:none;width:auto;height:auto;margin:40px 16px}
+  .cork{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;padding:28px 16px}
+  .card{position:relative;left:auto !important;top:auto !important;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="viewport" id="viewport">
+  <div class="stage" id="stage">
+    <div class="wall"><div class="walllight" id="walllight"></div></div>
+    <div class="board" id="board">
+      <div class="shadowboard"></div>
+      <div class="hangwire"><i></i><i></i><b></b></div>
+      <div class="fr t"></div><div class="fr b"></div><div class="fr l"></div><div class="fr r"></div>
+      <div class="cork" id="cork"><div class="light" id="boardlight"></div></div>
+      <canvas class="ropes" id="ropeShadow"></canvas>
+      <div class="pins" id="pins"></div>
+      <canvas class="ropes" id="ropes"></canvas>
+    </div>
+    <div class="desk">
+      <div class="dp" style="left:31%;top:90px;width:150px;height:200px;transform:rotate(9deg)"></div>
+      <div class="dp" style="left:62%;top:120px;width:120px;height:90px;transform:rotate(-14deg)"></div>
+      <div class="pen" style="left:38%;top:70px;width:130px;transform:rotate(28deg)"></div>
+      <div class="ring" style="left:58%;top:250px;width:80px;height:80px"></div>
+      <!-- arquivos: 3 pastas empilhadas (clicável) -->
+      <div class="archive" id="archive" style="left:calc(50% - 150px);top:50px">
+        <div class="af a3"><i>Amorim</i></div>
+        <div class="af a2"><i>Pluver</i></div>
+        <div class="af a1"><i>Nashiru</i><b>ARQUIVOS</b></div>
+      </div>
+    </div>
+    <div class="cone" id="cone"></div>
+  </div>
+</div>
+<div class="hand" id="hand"></div>
+<canvas id="dark"></canvas>
+<div class="dof" id="dof"></div>
+<div class="fisheye"></div>
+<div class="vignette"></div>
+<canvas id="camnoise"></canvas>
+<div class="lens"></div>
+
+<div class="dlog" id="login">
+  <div class="dscene" id="dscene">
+    <div class="dtable" id="dtable">
+      <div class="dpool" id="dpool"></div>
+      <div class="obj dring" style="left:calc(50% + 300px);top:calc(50% - 330px)"></div>
+      <div class="obj dphoto" style="left:calc(50% - 520px);top:calc(50% - 60px);transform:translateZ(1px) rotate(-14deg)"></div>
+      <div class="obj dphoto" style="left:calc(50% - 470px);top:calc(50% + 40px);transform:translateZ(2px) rotate(8deg)"></div>
+      <div class="pwrap" style="left:calc(50% + 230px);top:calc(50% + 60px)"><div class="pshadowP"></div><div class="pencil3d" id="pencil3d"></div></div>
+      <div class="obj deraser" style="left:calc(50% + 260px);top:calc(50% - 200px);transform:translateZ(2px) rotate(20deg)"></div>
+      <div class="dfolder" id="dfolder">
+        <div class="fback manila"><div class="ftab manila"><span>Caso</span></div></div>
+        <form class="fsheet" id="lform" autocomplete="off">
+          <div class="clipp"></div>
+          <div class="htitle">Identifique-se</div>
+          <label class="hl" for="lu">Login:</label>
+          <input class="hw" id="lu" spellcheck="false" autocapitalize="off" placeholder="escreva aqui" disabled>
+          <label class="hl" for="lp">Senha:</label>
+          <input class="hw" id="lp" type="password" placeholder="••••••" disabled>
+          <div class="herr" id="lerr">acesso negado!</div>
+          <button class="fbtn" type="submit">ENTRAR</button>
+        </form>
+        <div class="fcover">
+          <div class="face2 out manila"><div class="fstamp">CONFIDENCIAL</div><div class="flabel">Investigação</div><div class="fstring"></div></div>
+          <div class="face2 in"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ddof" id="ddof"></div>
+  <div class="ddefocus" id="ddefocus"></div>
+  <div class="dhint">clique na pasta</div>
+  <div class="dblack"></div>
+</div>
+<div class="scrollhint" id="scrollhint" title="descer até a mesa"></div>
+<div class="dossier" id="dossier">
+  <button class="dclose" id="dclose" aria-label="Fechar">✕</button>
+  <div class="pick" id="pick"><div class="ptitle">de quem é a pasta?</div></div>
+  <div class="book" id="book">
+    <button class="parr prev" id="pprev" aria-label="Anterior"></button>
+    <div class="bk3d" id="bk3d">
+      <div class="bbase manila3"><div class="tabb"></div></div>
+      <div class="rightPg"><div class="pg r" id="rightPg"><div class="head">Informações:</div><textarea id="bTxt" spellcheck="false"></textarea><div class="ro" id="bRo" aria-live="polite"></div><div class="cnt" id="bCnt"></div></div></div>
+      <div class="leaf" id="leaf"><div class="side f"><div class="pg r" id="leafF"></div><div class="shade"></div></div><div class="side b"><div class="pg l" id="leafB"></div><div class="shade"></div></div></div>
+      <div class="cover" id="cover">
+        <div class="cf manila3"><div class="lbl" id="coverLbl"></div><div class="str"></div></div>
+        <div class="cb manila3"><div class="pg l" id="leftPg"></div></div>
+      </div>
+    </div>
+    <button class="parr next" id="pnext" aria-label="Próxima"></button>
+    <button class="bback" id="bback">← trocar de pasta</button>
+  </div>
+</div>
+<div class="agent" id="agent"></div>
+<button class="sound" id="snd">🔊 som</button>
+<div class="hint" id="hint">clique em qualquer lugar para ligar o som</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== VERSÃO ONLINE (Supabase) ===== */
+const SUPA = { url:'https://bwtuksjmtpylqhaxxezl.supabase.co', key:'sb_publishable_NeFxcY_B1VmnoLjYnEuaEg_u3hTf560' };            // ← cole aqui a Project URL e a anon public key
+const sb = SUPA.url && SUPA.key && window.supabase
+  ? window.supabase.createClient(SUPA.url, SUPA.key) : null;
+const EMAIL_DOMAIN = '@quadro.app';          // login "amorim" vira o e-mail amorim@quadro.app no Supabase
+
+// no modo online os dados só chegam DEPOIS do login (vêm do banco, não ficam no arquivo)
+let suspects = [];
+const layout = [[5,9,-4],[27,6,3],[52,10,-2],[76,7,5],[15,52,3],[41,55,-3],[66,51,4]];
+const links  = [[0,1],[1,2],[2,3],[0,4],[4,5],[5,6],[3,6],[1,5],[2,5]];
+const fmt = n => String(+(+n).toFixed(1)).replace('.',',');
+const pad = n => String(n).padStart(2,'0');
+const photoHTML = s => s.img ? `<img src="${s.img}" alt="">` : `<span class="q">?</span>`;
+const mobile = () => innerWidth<=700;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const ROOT=document.documentElement;
+let view=0, vy=0, CURU=null;   // view: 0 = quadro, 1 = mesa · CURU = quem entrou
+
+const cork=document.getElementById('cork'), pinsEl=document.getElementById('pins');
+const svgR=document.getElementById('ropes'), svgS=document.getElementById('ropeShadow');
+
+/* ================= PAPÉIS (com física) ================= */
+const bodies=[];
+function makeBody(el, baseRot, opts={}){
+  const b={el, base:baseRot, ang:0, av:0, lift:0, lv:0, z:opts.rest, zv:0, rest:opts.rest, zt:opts.rest,
+           mass:opts.mass||1, hover:false, held:false, sc:1};
+  bodies.push(b); return b;
+}
+const scraps = [
+  {cls:'news', l:2, t:70, w:150, r:-6, lines:6},
+  {cls:'',     l:84,t:54, w:120, r:7,  lines:5},
+  {cls:'map',  l:33,t:83, w:170, h:90, r:2, lines:0},
+  {cls:'',     l:90,t:30, w:90,  r:-8, lines:4},
+  {cls:'news', l:58,t:84, w:130, r:-3, lines:4},
+];
+const lines=n=>Array.from({length:n},()=>`<div class="ln" style="width:${60+Math.random()*40}%"></div>`).join('');
+const scrapEls = scraps.map(s=>{
+  const d=document.createElement('div'); d.className='scrap '+s.cls;
+  Object.assign(d.style,{left:s.l+'%',top:s.t+'%',width:s.w+'px'}); if(s.h) d.style.height=s.h+'px';
+  d.innerHTML = s.cls==='news' ? `<div class="h"></div><div class="cols"><div>${lines(s.lines)}</div><div>${lines(s.lines)}</div></div>` : lines(s.lines);
+  cork.appendChild(d);
+  makeBody(d, s.r, {rest:3, mass:.6});
+  return d;
+});
+const st=document.createElement('div'); st.className='stain'; st.style.left='47%'; st.style.top='38%'; cork.appendChild(st);
+
+// os cartões são montados quando os dados chegam (local: na hora · online: depois do login)
+let cards=[], cardPins=[], pinOn=[];
+function buildCards(){
+cards = suspects.map((s,i)=>{
+  const c=document.createElement('div'); c.className='card';
+  const [x,y,r]=layout[i] || [8+(i%4)*24, 10+Math.floor(i/4)*44, (i%2?3:-3)];
+  c.style.left=x+'%'; c.style.top=y+'%';
+  const front=`<div class="face front"><div class="polaroid"><div class="photo ${s.img?'has-img':''}">${photoHTML(s)}</div><div class="label">${s.name}</div><div class="num">#${pad(i+1)}</div></div></div>`;
+  const back=`<div class="face back"><div class="clip"></div><button class="close" aria-label="Devolver">✕</button>
+    <div class="content">
+      <div class="top"><span></span><span class="conf">CONFIDENCIAL</span></div>
+      <div class="mid"><div class="mug ${s.img?'has-img':''}" ${s.img?`style="background-image:url('${s.img}')"`:''}></div>
+        <div><div class="k">NOME / CODINOME</div><h2>${s.name}</h2><div class="k">EM INVESTIGAÇÃO</div></div></div>
+      <div class="stat"><div class="row"><span>CHANCE</span><span class="val vC">0<small>/10</small></span></div><div class="bar"><i class="iC" style="--c:#2c5e3a"></i><span class="ticks"></span></div></div>
+      <div class="stat"><div class="row"><span>POTENCIAL</span><span class="val vP">0<small>/10</small></span></div><div class="bar"><i class="iP" style="--c:#8f1016"></i><span class="ticks"></span></div></div>
+    </div>
+    <div class="hintb">clique no papel pra virar · clique fora ou Esc pra devolver · ← → trocar</div></div>`;
+  c.innerHTML=`<div class="inner">${front}${back}</div>`;
+  c._inner=c.firstChild;
+  const b=makeBody(c, r, {rest:10, mass:1});
+  c.addEventListener('mouseenter',()=>{ if(!b.inHand){ b.hover=true; b.av+=(Math.random()-.5)*.6; } });
+  c.addEventListener('mouseleave',()=>b.hover=false);
+  c.addEventListener('click',e=>{ e.stopPropagation(); if(c._inHand) flip(); else grab(i); });
+  c.querySelector('.close').addEventListener('click',e=>{ e.stopPropagation(); closeCard(); });
+  cork.appendChild(c);
+  c._b=b; return c;
+});
+cardPins = cards.map(()=>makePin('map'));
+pinOn    = cards.map(()=>true);
+layoutAll();
+}
+
+/* ================= ALFINETES 3D ================= */
+function makePin(kind){
+  const el=document.createElement('div'); el.className='pin3d '+kind;
+  const m = kind==='map' ? 15 : 7;                       // quanto pode entortar (graus)
+  const a=rnd(-m,m), b=rnd(-m,m), H = kind==='map' ? 30 : 6;
+  el.style.setProperty('--a',a.toFixed(1)); el.style.setProperty('--b',b.toFixed(1));
+  // sombra vai na direção oposta à luz (de cima/esquerda) e acompanha a inclinação
+  const ra=a*Math.PI/180, rb=b*Math.PI/180;
+  el.style.setProperty('--sx',(5+H*Math.sin(rb)*.5)+'px'); el.style.setProperty('--sy',(8-H*Math.sin(ra)*.5)+'px');
+  // onde o fio encosta na haste (plano dos fios em z=27)
+  const zl=27/(Math.cos(ra)*Math.cos(rb));
+  el._off = kind==='map' ? [zl*Math.sin(rb), -zl*Math.cos(rb)*Math.sin(ra)] : [0,0];
+  el.innerHTML = kind==='map'
+    ? `<div class="psh"></div><div class="tilt"><div class="ndl" style="height:${H}px"></div><div class="ndl2" style="width:${H}px"></div><div class="collar"></div><div class="neck"></div><div class="head"></div></div>`
+    : `<div class="psh" style="width:15px;height:10px;margin:-3px 0 0 -5px"></div><div class="tilt"><div class="ndl" style="height:${H}px"></div><div class="ndl2" style="width:${H}px"></div><div class="rim"></div><div class="head"></div><div class="dome"></div></div>`;
+  pinsEl.appendChild(el); return el;
+}
+const tacks    = scrapEls.map(()=>makePin('tack'));
+let anchors=[];
+function placePins(){
+  anchors = cards.map((c,i)=>{
+    const x=c.offsetLeft+c.offsetWidth/2, y=c.offsetTop+10;
+    cardPins[i].style.left=x+'px'; cardPins[i].style.top=y+'px';
+    const o=cardPins[i]._off; return [x+o[0],y+o[1]];
+  });
+  scrapEls.forEach((s,i)=>{ tacks[i].style.left=(s.offsetLeft+s.offsetWidth/2)+'px'; tacks[i].style.top=(s.offsetTop+6)+'px'; });
+}
+
+/* ================= FIOS (corda com física verlet) ================= */
+const N=16;
+const ropes = links.map(([a,b])=>({a,b,p:[],o:[],seg:0}));
+const rctx=svgR.getContext('2d'), sctx=svgS.getContext('2d');
+let RW=0,RH=0,RD=1;
+function sizeRopeCanvas(){
+  RD=Math.min(1.5,devicePixelRatio||1); RW=cork.offsetWidth; RH=cork.offsetHeight;
+  for(const c of [svgR,svgS]){ c.width=Math.round(RW*RD); c.height=Math.round(RH*RD); }
+}
+function initRopes(){
+  ropes.forEach(r=>{
+    if(!anchors[r.a] || !anchors[r.b]){ r.p=[]; r.o=[]; return; }
+    const [x1,y1]=anchors[r.a],[x2,y2]=anchors[r.b], d=Math.hypot(x2-x1,y2-y1);
+    r.seg=d*1.03/(N-1);
+    r.p=[];r.o=[];
+    for(let i=0;i<N;i++){ const t=i/(N-1); const x=x1+(x2-x1)*t, y=y1+(y2-y1)*t+Math.sin(Math.PI*t)*d*.09; r.p.push([x,y]); r.o.push([x,y]); }
+  });
+}
+function layoutAll(){ if(mobile() || !cards.length) return; placePins(); sizeRopeCanvas(); initRopes(); }
+addEventListener('load',()=>setTimeout(layoutAll,30));
+addEventListener('resize',layoutAll);
+
+function ropeStep(t, mloc){
+  const W=RW||1;
+  rctx.setTransform(RD,0,0,RD,0,0); sctx.setTransform(RD,0,0,RD,0,0);
+  rctx.clearRect(0,0,RW,RH); sctx.clearRect(0,0,RW,RH);
+  for(const r of ropes){
+    const P=r.p,O=r.o; if(!P.length) continue;
+    for(let i=0;i<N;i++){
+      const end = i===0 ? r.a : (i===N-1 ? r.b : -1);
+      if(end>=0 && pinOn[end]){        // ponta presa no alfinete (volta suave se tinha soltado)
+        const [ax,ay]=anchors[end]; P[i][0]+=(ax-P[i][0])*.25; P[i][1]+=(ay-P[i][1])*.25; O[i][0]=P[i][0]; O[i][1]=P[i][1]; continue;
+      }
+      const vx=(P[i][0]-O[i][0])*.982, vy=(P[i][1]-O[i][1])*.982;
+      O[i][0]=P[i][0]; O[i][1]=P[i][1];
+      const w=wind(t,P[i][0]/W);
+      P[i][0]+=vx + w*.045 + Math.sin(t/430+i*.7)*.012;
+      P[i][1]+=vy + .2 + Math.cos(t/610+i)*.01;
+      if(mloc){ const dx=P[i][0]-mloc[0], dy=P[i][1]-mloc[1], d=Math.hypot(dx,dy); if(d<45){ P[i][0]+=mvx*.05*(1-d/45); P[i][1]+=mvy*.05*(1-d/45); } }
+    }
+    for(let it=0;it<10;it++){
+      for(let i=0;i<N-1;i++){
+        const A=P[i],B=P[i+1], dx=B[0]-A[0], dy=B[1]-A[1], d=Math.hypot(dx,dy)||1, diff=(d-r.seg)/d;
+        const la = (i===0 && pinOn[r.a]), lb = (i+1===N-1 && pinOn[r.b]);
+        if(la&&lb) continue;
+        const ka = la?0:(lb?1:.5), kb = lb?0:(la?1:.5);
+        A[0]+=dx*diff*ka; A[1]+=dy*diff*ka; B[0]-=dx*diff*kb; B[1]-=dy*diff*kb;
+      }
+    }
+    // desenho suave (curva passando pelos pontos)
+    const path=(c,ox,oy)=>{ c.beginPath(); c.moveTo(P[0][0]+ox,P[0][1]+oy);
+      for(let i=1;i<N-1;i++) c.quadraticCurveTo(P[i][0]+ox,P[i][1]+oy,(P[i][0]+P[i+1][0])/2+ox,(P[i][1]+P[i+1][1])/2+oy);
+      c.lineTo(P[N-1][0]+ox,P[N-1][1]+oy); };
+    // sombra suave no quadro (duas passadas em vez de blur)
+    path(sctx,5,8); sctx.lineCap='round'; sctx.strokeStyle='rgba(0,0,0,.16)'; sctx.lineWidth=6; sctx.stroke();
+    sctx.strokeStyle='rgba(0,0,0,.28)'; sctx.lineWidth=2.6; sctx.stroke();
+    // barbante torcido
+    path(rctx,0,0); rctx.lineCap='round'; rctx.setLineDash([]); rctx.strokeStyle='#6e0b11'; rctx.lineWidth=2.3; rctx.stroke();
+    rctx.setLineDash([1.6,2.4]); rctx.strokeStyle='rgba(200,52,60,.85)'; rctx.lineWidth=1.1; rctx.stroke();
+  }
+}
+
+/* ================= VENTO ================= */
+let gust=0, gustT=0;
+function updateWind(t){ if(t>gustT){ gust=.6+Math.random()*1.2; gustT=t+3500+Math.random()*6000; } gust*=.996; }
+function wind(t,x){ const tt=t/1000 - x*1.2; return Math.sin(tt*.75)*.55 + Math.sin(tt*1.3+1)*.2 + gust*(.5+.5*Math.sin(tt*.9))*.25; }
+
+/* mouse */
+let mx=innerWidth/2,my=innerHeight/2,mvx=0,mvy=0,lmx=null,lmy=null,tx=0,ty=0,mouseIn=false;
+addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY; mouseIn=true;
+  if(lmx!==null){ mvx=mvx*.5+(mx-lmx)*.5; mvy=mvy*.5+(my-lmy)*.5; }
+  lmx=mx; lmy=my; tx=mx/innerWidth-.5; ty=my/innerHeight-.5;
+});
+document.addEventListener('mouseleave',()=>{tx=0;ty=0;mouseIn=false});
+
+let frame=0, rects=[], corkRect=null;
+function physics(t){
+  const W=innerWidth;
+  updateWind(t);
+  // ler posições da página só de vez em quando (ler toda hora trava)
+  if(frame++%20===0){ rects=bodies.map(b=>b.el.getBoundingClientRect()); corkRect=cork.getBoundingClientRect(); }
+  for(const [bi,b] of bodies.entries()){
+    if(b.inHand) continue;
+    const r=rects[bi]; if(!r) continue;
+    const w=wind(t,(r.left+r.width/2)/W);
+    const target=w*1.6/b.mass;
+    const dx=mx-(r.left+r.width/2), dy=my-(r.top+r.height*.7), d=Math.hypot(dx,dy), rad=r.width*.9;
+    if(d<rad){ const f=(1-d/rad); b.av+=Math.max(-.15,Math.min(.15,mvx*.004*f/b.mass)); b.lv+=Math.min(.3,Math.abs(mvy)*.006*f); }
+    b.av += (target-b.ang)*.008 - b.av*.12; b.ang+=b.av;
+    const liftT=(.4+Math.abs(w))*1.1/b.mass + (b.hover?1:0);
+    b.lv += (liftT-b.lift)*.02 - b.lv*.25; b.lift=Math.max(0,Math.min(3,b.lift+b.lv));
+    const zt = b.held ? 60 : (b.hover ? b.rest+4 : b.zt);
+    b.zv += (zt-b.z)*.05 - b.zv*.4; b.z=Math.max(b.rest*.6,b.z+b.zv);
+    b.sc += ((b.held?1.06:(b.hover?1.025:1))-b.sc)*.12;
+    if(!mobile())
+      b.el.style.transform=`translateZ(${b.z.toFixed(2)}px) rotate(${(b.base+b.ang).toFixed(2)}deg) rotateX(${b.lift.toFixed(2)}deg) scale(${b.sc.toFixed(4)})`;
+  }
+  // mouse em coordenadas do quadro (aproximado) para empurrar os fios
+  let mloc=null;
+  if(mouseIn && corkRect && corkRect.width) mloc=[(mx-corkRect.left)/corkRect.width*RW,(my-corkRect.top)/corkRect.height*RH];
+  if(!mobile()) ropeStep(t,mloc);
+  mvx*=.85; mvy*=.85;
+}
+
+/* ================= ÁUDIO ================= */
+let AC=null, master=null, humG=null, statG=null, muted=false, ambientOn=false;
+function ac(){
+  if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=muted?0:1; master.connect(AC.destination); }
+  if(AC.state==='suspended') AC.resume(); return AC;
+}
+function noiseBuf(sec){ const a=ac(), b=a.createBuffer(1,a.sampleRate*sec,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b; }
+function startAmbient(){
+  if(ambientOn) return; ambientOn=true; const a=ac();
+  // zumbido elétrico da lâmpada
+  humG=a.createGain(); humG.gain.value=0;
+  const lp=a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=520; lp.Q.value=2;
+  [[120,'sawtooth',.6],[240,'square',.12],[60,'sine',.5]].forEach(([f,t,g])=>{ const o=a.createOscillator(), gg=a.createGain(); o.type=t; o.frequency.value=f; gg.gain.value=g; o.connect(gg).connect(lp); o.start(); });
+  lp.connect(humG).connect(master);
+  // estática / chiado
+  statG=a.createGain(); statG.gain.value=0;
+  const src=a.createBufferSource(); src.buffer=noiseBuf(2); src.loop=true;
+  const bp=a.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2600; bp.Q.value=.7;
+  src.connect(bp).connect(statG).connect(master); src.start();
+  document.getElementById('hint').style.opacity=0;
+}
+addEventListener('pointerdown',startAmbient,{once:true});
+addEventListener('keydown',startAmbient,{once:true});
+
+function crackle(amount){ if(!statG) return; const n=AC.currentTime; statG.gain.cancelScheduledValues(n); statG.gain.setValueAtTime(amount,n); statG.gain.setTargetAtTime(.0025,n+.01,.04); }
+function lampTick(vol=1){   // "tic" do contato da lâmpada
+  if(!AC||muted) return; const a=AC, n=a.currentTime;
+  const s=a.createBufferSource(); s.buffer=noiseBuf(.03);
+  const hp=a.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=1800;
+  const g=a.createGain(); g.gain.setValueAtTime(.35*vol,n); g.gain.exponentialRampToValueAtTime(.001,n+.025);
+  s.connect(hp).connect(g).connect(master); s.start();
+  const o=a.createOscillator(), og=a.createGain(); o.type='triangle';
+  o.frequency.setValueAtTime(3200,n); o.frequency.exponentialRampToValueAtTime(1100,n+.03);
+  og.gain.setValueAtTime(.07*vol,n); og.gain.exponentialRampToValueAtTime(.001,n+.04);
+  o.connect(og).connect(master); o.start(); o.stop(n+.05);
+  crackle(.03*vol);
+}
+function paper(vol=1, dur=.32, snap=true){
+  if(muted) return;
+  try{
+  const a=ac(), n=Math.floor(a.sampleRate*dur), buf=a.createBuffer(1,n,a.sampleRate), d=buf.getChannelData(0);
+  let g=0;
+  for(let i=0;i<n;i++){
+    const t=i/n; if(Math.random()<.0035) g=.4+Math.random()*.9; g*=.9965;
+    let s=(Math.random()*2-1)*(.18+g)*Math.pow(1-t,2.2)*(t<.02?t/.02:1);
+    if(snap && i<a.sampleRate*.012) s+=(Math.random()*2-1)*(1-i/(a.sampleRate*.012))*1.2;
+    d[i]=s;
+  }
+  const src=a.createBufferSource(); src.buffer=buf; src.playbackRate.value=.9+Math.random()*.25;
+  const hp=a.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=700;
+  const bp=a.createBiquadFilter(); bp.type='peaking'; bp.frequency.value=3200; bp.gain.value=6; bp.Q.value=.8;
+  const gn=a.createGain(); gn.gain.value=.55*vol;
+  src.connect(hp).connect(bp).connect(gn).connect(master); src.start();
+  }catch(e){}
+}
+const slide=()=>paper(.45,.45,false);
+const pinTick=()=>lampTick(.5);
+document.getElementById('snd').onclick=e=>{
+  e.stopPropagation(); startAmbient();
+  muted=!muted; e.currentTarget.textContent=muted?'🔇 mudo':'🔊 som';
+  if(master) master.gain.setTargetAtTime(muted?0:1,AC.currentTime,.05);
+};
+
+/* ================= LÂMPADA E LANTERNA (flicker) ================= */
+let L=1, Lt=1, lastL=1, lampSeq=[], lampNext=performance.now()+3500;
+const coneEl=document.getElementById('cone'), boardLight=document.getElementById('boardlight'), wallLight=document.getElementById('walllight');
+function lampUpdate(t){
+  if(!lampSeq.length && t>lampNext){
+    let tt=t; const n=3+Math.floor(Math.random()*6);
+    for(let k=0;k<n;k++){ lampSeq.push({at:tt,v:rnd(.04,.35)}); tt+=rnd(30,140); lampSeq.push({at:tt,v:1}); tt+=rnd(40,230); }
+    if(Math.random()<.35){ lampSeq.push({at:tt,v:.03}); tt+=rnd(350,1100); lampSeq.push({at:tt,v:1}); }
+    lampNext=tt+rnd(5000,15000);
+  }
+  while(lampSeq.length && t>=lampSeq[0].at){
+    const s=lampSeq.shift(); Lt=s.v;   // pisca em silêncio
+  }
+  const buzz = .975+Math.random()*.03;
+  L += (Lt*buzz-L)*.55;
+  // o piscar é feito só pelo canvas de escuridão (já redesenhado todo quadro) — custo zero
+  if(humG){ humG.gain.setTargetAtTime(.004+.01*L, AC.currentTime, .02); if(Math.random()<.025) crackle(rnd(.006,.02)); }
+}
+let F=1, Ft=1, flSeq=[], flNext=performance.now()+5000;
+function flashUpdate(t){
+  if(!flSeq.length && t>flNext){
+    let tt=t; const n=2+Math.floor(Math.random()*5);
+    for(let k=0;k<n;k++){ flSeq.push({at:tt,v:rnd(0,.35)}); tt+=rnd(30,110); flSeq.push({at:tt,v:1}); tt+=rnd(50,200); }
+    // às vezes apaga de vez por um instante, como mau contato
+    if(Math.random()<.4){ flSeq.push({at:tt,v:0}); tt+=rnd(180,520); flSeq.push({at:tt,v:.5}); tt+=rnd(40,90); flSeq.push({at:tt,v:1}); }
+    flNext=tt+rnd(4000,12000);
+  }
+  while(flSeq.length && t>=flSeq[0].at){ const s=flSeq.shift(); Ft=s.v; }   // pisca em silêncio
+  F += (Ft*(.97+Math.random()*.03)-F)*.7;
+}
+
+/* ================= ESCURIDÃO + LUZ DA LANTERNA ================= */
+const dk=document.getElementById('dark'), dctx=dk.getContext('2d');
+const DS=.5; let fx=innerWidth/2, fy=innerHeight/2;
+let P=[];
+function sizeDark(){ dk.width=Math.ceil(innerWidth*DS); dk.height=Math.ceil(innerHeight*DS);
+  P=Array.from({length:90},()=>({x:Math.random()*dk.width,y:Math.random()*dk.height,r:(Math.random()*1.4+.3)*DS,vx:(Math.random()-.5)*.06,vy:(Math.random()-.3)*.04,a:Math.random()*.5+.2,p:Math.random()*6})); }
+sizeDark(); addEventListener('resize',sizeDark);
+function drawDark(t){
+  const w=dk.width,h=dk.height;
+  dctx.globalCompositeOperation='source-over'; dctx.clearRect(0,0,w,h);
+  if(mobile()) return;
+  // quando a lâmpada falha, o quarto todo fica um pouco mais escuro
+  dctx.fillStyle=`rgba(3,2,1,${(.92+(1-L)*.06).toFixed(3)})`; dctx.fillRect(0,0,w,h);
+  dctx.globalCompositeOperation='destination-out';
+  // área iluminada pela lâmpada
+  dctx.save(); dctx.translate(w*.36,h*.3); dctx.rotate(-.26); dctx.scale(1,1.7);
+  const rx=w*.3, g1=dctx.createRadialGradient(0,0,0,0,0,rx);
+  g1.addColorStop(0,`rgba(0,0,0,${.62*L})`); g1.addColorStop(.55,`rgba(0,0,0,${.4*L})`); g1.addColorStop(1,'rgba(0,0,0,0)');
+  dctx.fillStyle=g1; dctx.fillRect(-rx,-rx,2*rx,2*rx); dctx.restore();
+  // lanterna (segue o mouse com atraso de mão)
+  const X=fx*DS, Y=fy*DS, R=Math.min(w,h)*.34;
+  const g2=dctx.createRadialGradient(X,Y,0,X,Y,R);
+  g2.addColorStop(0,`rgba(0,0,0,${.97*F})`); g2.addColorStop(.32,`rgba(0,0,0,${.93*F})`);
+  g2.addColorStop(.42,`rgba(0,0,0,${.82*F})`); g2.addColorStop(.7,`rgba(0,0,0,${.3*F})`); g2.addColorStop(1,'rgba(0,0,0,0)');
+  dctx.fillStyle=g2; dctx.fillRect(X-R,Y-R,2*R,2*R);
+  // brilho quente fraco
+  dctx.globalCompositeOperation='lighter';
+  const g3=dctx.createRadialGradient(X,Y,0,X,Y,R*.5);
+  g3.addColorStop(0,`rgba(255,210,150,${.05*F})`); g3.addColorStop(1,'rgba(255,210,150,0)');
+  dctx.fillStyle=g3; dctx.fillRect(X-R,Y-R,2*R,2*R);
+  // poeira no ar (só aparece onde tem luz)
+  dctx.globalCompositeOperation='source-over';
+  const lx=w*.36;
+  for(const p of P){
+    const wv=wind(t,p.x/w);
+    p.x+=p.vx+wv*.12+Math.sin(t/3000+p.p)*.025; p.y+=p.vy;
+    if(p.x<0)p.x=w; if(p.x>w)p.x=0; if(p.y<0)p.y=h; if(p.y>h)p.y=0;
+    const b=Math.min(1,Math.max(0,1-Math.hypot(p.x-X,p.y-Y)/R)*F*1.4 + Math.max(0,1-Math.abs(p.x-lx-p.y*.25)/(w*.2))*L*.6);
+    if(b<.03) continue;
+    dctx.fillStyle=`rgba(255,225,180,${(p.a*b).toFixed(3)})`;
+    dctx.fillRect(p.x,p.y,p.r*2,p.r*2);
+  }
+}
+
+/* ================= CÂMERA NA MÃO + FOCO ================= */
+const stage=document.getElementById('stage'), overlay=document.getElementById('hand'), viewport=document.getElementById('viewport');
+const dofEl=document.getElementById('dof'); let dofX=-1, dofY=-1;
+let cx=0,cy=0, shakeA=0, blurV=0, blurEv=null, blurNext=performance.now()+rnd(6000,12000);
+function shake(a){ shakeA=Math.max(shakeA,a); }
+// ruído suave (value noise) — movimento de mão que nunca se repete
+const hash=i=>{ const v=Math.sin(i*127.1+311.7)*43758.5453; return (v-Math.floor(v))*2-1; };
+const vn=x=>{ const i=Math.floor(x), f=x-i, u=f*f*(3-2*f); return hash(i)+(hash(i+1)-hash(i))*u; };
+const fbm=(x,sd)=>vn(x+sd*17.3)*.62+vn(x*2.13+sd*31.7)*.27+vn(x*4.37+sd*53.1)*.11;
+let aim={x:0,y:0,rx:0,ry:0}, aimV={x:0,y:0,rx:0,ry:0}, aimT={x:0,y:0,rx:0,ry:0}, aimNext=0, lcrx=99, lcry=99;
+function focusBlur(t){
+  if(!blurEv && t>blurNext && !document.body.classList.contains('focus')){ blurEv={s:t,p:rnd(.8,1.6)}; blurNext=t+rnd(12000,25000); }
+  if(blurEv){
+    const e=t-blurEv.s;
+    blurV = e<220 ? blurEv.p*(e/220) : e<380 ? blurEv.p : e<1100 ? blurEv.p*(1-(e-380)/720) : (blurEv=null,0);
+  }
+  viewport.style.filter = blurV>.05 ? `blur(${blurV.toFixed(2)}px)` : 'none';
+}
+function loop(t){
+  physics(t); lampUpdate(t); flashUpdate(t); focusBlur(t);
+  const k=document.body.classList.contains('focus') ? .02 : .05;
+  cx+=(tx-cx)*k; cy+=(ty-cy)*k;
+  // ---- câmera segurada na mão ----
+  // ruído orgânico (não repete como seno), respiração, tremor do músculo e reajustes de mira
+  const s=t/1000;
+  if(t>aimNext){ aimT={x:rnd(-7,7),y:rnd(-5,5),rx:rnd(-.5,.5),ry:rnd(-.7,.7)}; aimNext=t+rnd(2500,7000); }
+  for(const q in aim){ aimV[q]+=(aimT[q]-aim[q])*.006 - aimV[q]*.085; aim[q]+=aimV[q]; }
+  const br=Math.sin(s*2*Math.PI/4.3);                       // respiração (~4s)
+  const hx = aim.x + fbm(s*.35,1)*5   + fbm(s*7,6)*.3;
+  const hy = aim.y + fbm(s*.3,2)*3.5  + br*1.5 + fbm(s*7.5,7)*.3;
+  const hrx= aim.rx+ fbm(s*.4,3)*.35  + br*.1;
+  const hry= aim.ry+ fbm(s*.38,4)*.45;
+  const hr = fbm(s*.33,5)*.4 + fbm(s*6,8)*.025;
+  const hz = fbm(s*.2,9)*6;
+  shakeA*=.93;
+  const sx=(Math.sin(t*.031)+Math.sin(t*.019)*.6)*shakeA, sy=(Math.cos(t*.027)+Math.sin(t*.017)*.6)*shakeA, sr=Math.sin(t*.023)*shakeA*.05;
+  const crx=-cy*6+hrx, cry=cx*8+hry;
+  if(!mobile()){
+    const pvy=vy; vy+=(view-vy)*.045;    // câmera desce/ sobe entre o quadro e a mesa
+    // o "olho" da câmera fica sempre ACIMA da mesa (senão a gente veria a mesa por baixo)
+    if(Math.abs(vy-pvy)>.0005 || frame<3) viewport.style.perspectiveOrigin=`50% ${(45-vy*30).toFixed(2)}%`;
+    stage.style.transform=`translate3d(0,${(-vy*innerHeight*.52).toFixed(1)}px,0) rotateX(${(-vy*26).toFixed(2)}deg) translate3d(${(sx+hx).toFixed(2)}px,${(sy+hy).toFixed(2)}px,0) rotateZ(${(sr+hr).toFixed(3)}deg) translateZ(${hz.toFixed(2)}px) rotateX(${crx.toFixed(3)}deg) rotateY(${cry.toFixed(3)}deg) translate3d(${-cx*30}px,${-cy*20}px,0)`;
+    // cabeças dos alfinetes sempre viradas pra câmera
+    if(Math.abs(crx-lcrx)>.05||Math.abs(cry-lcry)>.05){ lcrx=crx; lcry=cry; pinsEl.style.setProperty('--crx',crx.toFixed(2)); pinsEl.style.setProperty('--cry',cry.toFixed(2)); }
+  }
+  overlay.style.transform=`translate(${(sx*.6+hx*.5).toFixed(2)}px,${(sy*.6+hy*.5).toFixed(2)}px) rotate(${(sr*.5+hr*.6).toFixed(3)}deg)`;
+  handUpdate(t);
+  // lanterna acompanha o mouse com leve atraso + tremido da mão
+  const tgx = mouseIn ? mx : innerWidth*.5 + Math.sin(t*.0004)*innerWidth*.15;
+  const tgy = mouseIn ? my : innerHeight*.45 + Math.sin(t*.0005+1)*innerHeight*.1;
+  fx+=(tgx-fx)*.16; fy+=(tgy-fy)*.16;
+  fx+=Math.sin(t*.0037)*.25; fy+=Math.cos(t*.0029)*.25;
+  // ponto de foco segue a lanterna (só atualiza quando mexe de verdade)
+  if(Math.abs(fx-dofX)>2 || Math.abs(fy-dofY)>2){ dofX=fx; dofY=fy; dofEl.style.setProperty('--fx',fx.toFixed(0)+'px'); dofEl.style.setProperty('--fy',fy.toFixed(0)+'px'); }
+  drawDark(t);
+  if(frame%2===0) drawNoise();   // ~30 quadros de ruído por segundo, como vídeo
+  requestAnimationFrame(loop);
+}
+
+/* ================= RUÍDO DE CÂMERA ================= */
+// gera alguns "quadros" de ruído de sensor uma vez só e sorteia um por quadro (barato)
+const nz=document.getElementById('camnoise'), nctx=nz.getContext('2d');
+const NT=256, noiseTiles=[];
+for(let k=0;k<6;k++){
+  const c=document.createElement('canvas'); c.width=c.height=NT;
+  const g=c.getContext('2d'), img=g.createImageData(NT,NT), d=img.data;
+  for(let i=0;i<d.length;i+=4){
+    const l=Math.random()*255;                 // ruído de luminância
+    d[i]  =Math.min(255,Math.max(0,l+(Math.random()-.5)*90));   // + ruído de cor (chroma)
+    d[i+1]=Math.min(255,Math.max(0,l+(Math.random()-.5)*70));
+    d[i+2]=Math.min(255,Math.max(0,l+(Math.random()-.5)*110));
+    d[i+3]=Math.random()<.5 ? 30+Math.random()*50 : 0;
+  }
+  g.putImageData(img,0,0); noiseTiles.push(g.createPattern ? nctx.createPattern(c,'repeat') : null);
+}
+function sizeNoise(){ nz.width=Math.ceil(innerWidth/1.5); nz.height=Math.ceil(innerHeight/1.5); }
+sizeNoise(); addEventListener('resize',sizeNoise);
+function drawNoise(){
+  const p=noiseTiles[Math.floor(Math.random()*noiseTiles.length)];
+  nctx.setTransform(1,0,0,1,0,0); nctx.clearRect(0,0,nz.width,nz.height);
+  nctx.globalAlpha = .32 + (1-L)*.25 + Math.random()*.05;   // mais ruído quando a luz cai
+  nctx.translate(-Math.random()*NT,-Math.random()*NT);
+  nctx.fillStyle=p; nctx.fillRect(0,0,nz.width+NT,nz.height+NT);
+}
+
+/* ================= PEGAR O PAPEL (o próprio objeto 3D vem pra mão) ================= */
+const hand=document.getElementById('hand');
+let cur=-1, busy=false, H=null;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,k)=>a+(b-a)*k;
+function finalSize(){ const w=Math.min(430, innerWidth*.8, innerHeight*.8*.72); return [w, w/.72]; }
+function countUp(el,min,max){
+  const t0=performance.now(), dur=1200;
+  (function st(t){
+    const k=Math.min(1,Math.max(0,(t-t0)/dur)), e=1-Math.pow(1-k,3);
+    el.innerHTML=(min===max?fmt(min*e):fmt(min*e)+'–'+fmt(max*e))+'<small>/10</small>';
+    if(k<1) requestAnimationFrame(st);
+  })(performance.now());
+}
+function reveal(c,i){
+  const s=suspects[i];
+  c.querySelector('.iC').style.width=s.cMax*10+'%'; c.querySelector('.iP').style.width=s.pot*10+'%';
+  countUp(c.querySelector('.vC'),s.cMin,s.cMax); countUp(c.querySelector('.vP'),s.pot,s.pot);
+}
+function resetBack(c){
+  for(const q of ['.iC','.iP']){ const el=c.querySelector(q); el.style.transition='none'; el.style.width='0'; void el.offsetWidth; el.style.transition=''; }
+  c.querySelector('.vC').innerHTML=c.querySelector('.vP').innerHTML='0<small>/10</small>';
+}
+function popPin(i,on){
+  const p=cardPins[i]; if(!p) return;
+  p.style.setProperty('--px',(Math.random()>.5?1:-1)*(30+Math.random()*50)+'px');
+  p.style.setProperty('--rz',(Math.random()>.5?1:-1)*(90+Math.random()*220)+'deg');
+  p.classList.remove('popped','back'); void p.offsetWidth; p.classList.add(on?'popped':'back');
+  if(on) setTimeout(()=>pinOn[i]=false,480);           // o fio solta quando o pino sai
+  else   setTimeout(()=>{ pinOn[i]=true; pinTick(); },360);
+}
+
+function grab(i){
+  if(busy || cur>=0) return;
+  busy=true; cur=i;
+  const c=cards[i], b=c._b;
+  // 1) o pino balança, sai pra frente e cai
+  b.av+=(Math.random()>.5?1:-1)*.3;
+  popPin(i,true);
+  setTimeout(()=>{ pinTick(); shake(.5); },160);
+  setTimeout(()=>paper(.35,.1),520);
+  // 2) o papel descola do quadro
+  // 2) só depois que o pino já caiu, o papel descola do quadro (assim a foto não atravessa o pino)
+  setTimeout(()=>{ b.held=true; b.lv+=1.2; paper(1); shake(.6); },980);
+  // 3) o MESMO papel sai do quadro e vem pra mão
+  setTimeout(()=>{
+    const r=c.getBoundingClientRect(), [W,Hh]=finalSize();
+    const ph=document.createElement('div');                 // marca o lugar dele no quadro
+    ph.className='card'; ph.style.cssText=c.style.cssText; ph.style.visibility='hidden';
+    cork.insertBefore(ph,c); c._ph=ph;
+    b.inHand=true; c._inHand=true; c.classList.add('inhand');
+    hand.appendChild(c);
+    Object.assign(c.style,{width:W+'px',marginLeft:-W/2+'px',marginTop:-Hh/2+'px',transformOrigin:'50% 50%'});
+    H={i,c,phase:'in',t0:performance.now(),dur:1050,
+       from:{x:r.left+r.width/2-innerWidth/2, y:r.top+r.height/2-innerHeight/2, s:r.width/W, rz:b.base+b.ang},
+       to:{x:0,y:innerHeight*.02,s:1,rz:-2}, cur:null, flip:0, flipT:0, tx:0, ty:0, after:null};
+    document.body.classList.add('focus');
+    setTimeout(slide,150);
+    setTimeout(()=>{ if(H){ H.flipT=180; slide(); } },1200);   // vira pra ler o verso
+    setTimeout(()=>{ if(H){ reveal(c,i); busy=false; } },1650);
+  },1150);
+}
+
+function flip(){
+  if(!H || H.phase==='out') return;
+  H.flipT = H.flipT===180 ? 0 : 180; paper(.7,.28,false);
+}
+
+function closeCard(after=null){
+  if(!H || busy || H.phase!=='held') return;
+  busy=true; H.after=after;
+  H.flipT=0; slide();
+  H.from={...H.cur}; H.phase='out'; H.t0=performance.now(); H.dur=950;
+  document.body.classList.remove('focus');
+}
+
+function finishReturn(){
+  const {c,i,after}=H, b=c._b, ph=c._ph;
+  c.style.cssText=ph.style.cssText; c.style.visibility='';
+  cork.insertBefore(c,ph); ph.remove();
+  c.classList.remove('inhand'); c._inner.style.transform='';
+  resetBack(c);
+  b.inHand=false; c._inHand=false; b.held=false; b.hover=false;
+  b.z=b.rest+6; b.zv=0; b.av+=(Math.random()-.5)*.6; b.lv+=.6;
+  paper(.6,.15); shake(.5);
+  popPin(i,false);                                     // o pino volta e prende o papel
+  H=null; cur=-1; busy=false;
+  if(after!==null) setTimeout(()=>grab(after),450);
+}
+
+// roda todo quadro: posição do papel na mão
+function handUpdate(t){
+  if(!H) return;
+  const now=performance.now(), s=t/1000;
+  let k=1, e=1, amt=1;
+  if(H.phase!=='held'){ k=Math.min(1,(now-H.t0)/H.dur); e=ease(k); }
+  let P;
+  if(H.phase==='in'){ P={x:lerp(H.from.x,H.to.x,e), y:lerp(H.from.y,H.to.y,e), s:lerp(H.from.s,1,e), rz:lerp(H.from.rz,H.to.rz,e)}; amt=e; }
+  else if(H.phase==='out'){
+    const r=H.c._ph.getBoundingClientRect(), [W]=finalSize(), b=H.c._b;
+    const T={x:r.left+r.width/2-innerWidth/2, y:r.top+r.height/2-innerHeight/2, s:r.width/W, rz:b.base+b.ang};
+    P={x:lerp(H.from.x,T.x,e), y:lerp(H.from.y,T.y,e), s:lerp(H.from.s,T.s,e), rz:lerp(H.from.rz,T.rz,e)}; amt=1-e;
+  } else P={...H.to};
+  H.cur=P;
+  // arco de "pegar": o papel vem pra frente e inclina no meio do caminho
+  const arc = H.phase==='held' ? 0 : Math.sin(e*Math.PI);
+  // mão segurando: balanço orgânico + respiração + inclina um pouco para onde o mouse está
+  H.tx=lerp(H.tx,(my/innerHeight-.5)*-14,.06); H.ty=lerp(H.ty,(mx/innerWidth-.5)*20,.06);
+  const br=Math.sin(s*2*Math.PI/4.3);
+  const sx=(fbm(s*.5,11)*7+fbm(s*6,14)*.4)*amt, sy=(fbm(s*.45,12)*5+br*2)*amt;
+  const srz=fbm(s*.4,13)*1.4*amt, srx=fbm(s*.35,15)*3*amt;
+  H.flip+=(H.flipT-H.flip)*.11;
+  H.c.style.transform=`translate3d(${(P.x+sx).toFixed(2)}px,${(P.y+sy).toFixed(2)}px,${(arc*90).toFixed(1)}px) rotateZ(${(P.rz+srz).toFixed(2)}deg) rotateX(${(H.tx*amt+srx-arc*18).toFixed(2)}deg) rotateY(${(H.ty*amt).toFixed(2)}deg) scale(${P.s.toFixed(4)})`;
+  H.c._inner.style.transform=`rotateY(${H.flip.toFixed(2)}deg)`;
+  if(H.phase==='in' && k>=1) H.phase='held';
+  else if(H.phase==='out' && k>=1) finishReturn();
+}
+
+hand.addEventListener('click',e=>{ if(e.target===hand) closeCard(); });
+addEventListener('keydown',e=>{
+  if(!H) return;
+  if(e.key==='Escape') closeCard();
+  if(e.key===' '){ e.preventDefault(); flip(); }
+  if(e.key==='ArrowRight') closeCard((H.i+1)%suspects.length);
+  if(e.key==='ArrowLeft')  closeCard((H.i-1+suspects.length)%suspects.length);
+});
+
+/* ================= LOGIN ================= */
+const loginEl=document.getElementById('login'), dscene=document.getElementById('dscene'), dfolder=document.getElementById('dfolder');
+const lu=document.getElementById('lu'), lp=document.getElementById('lp'), lerr=document.getElementById('lerr'), lform=document.getElementById('lform');
+let dOpen=false;
+
+// câmera na mão sobre a mesa (mesmo jeito da sala)
+// ---- lápis 3D: corpo sextavado amarelo + ponta de madeira com grafite + anel de metal + borracha ----
+(function buildPencil(){
+  const el=document.getElementById('pencil3d'); if(!el) return;
+  const R=7, A=R*Math.cos(Math.PI/6), side=R, L=230, TIP=34, FER=16, ERA=18;
+  const light=[1,.86,.66,.5,.66,.86];            // luz vem de cima: face de cima mais clara
+  const shade=(hex,k)=>`filter:brightness(${k})`;
+  let h='';
+  const ring=(x0,len,bg,extra='')=>{ for(let k=0;k<6;k++)
+    h+=`<div class="fc" style="left:${x0}px;top:${-side/2}px;width:${len}px;height:${side+.6}px;background:${bg};${shade(0,light[k])};transform:rotateX(${k*60}deg) translateZ(${A}px);${extra}"></div>`; };
+  ring(0, L, 'linear-gradient(#ffd75a,#f0b52a 50%,#d9971b)');                       // corpo amarelo
+  ring(L, FER, 'repeating-linear-gradient(90deg,#d8d8d8 0 3px,#8d8d8d 3px 4px,#f2f2f2 4px 6px)');  // anel de metal
+  ring(L+FER, ERA, 'linear-gradient(#f2a3a0,#d9706b)');                             // borracha
+  // tampa da borracha (hexágono)
+  h+=`<div class="fc" style="left:${L+FER+ERA-R}px;top:${-R}px;width:${2*R}px;height:${2*R}px;background:#d76c67;clip-path:polygon(25% 6%,75% 6%,100% 50%,75% 94%,25% 94%,0 50%);transform:rotateY(90deg) rotateZ(90deg)"></div>`;
+  // ponta: 6 triângulos inclinados formando a pirâmide (madeira + grafite)
+  const al=Math.atan(A/TIP)*180/Math.PI, tl=Math.hypot(A,TIP);
+  for(let k=0;k<6;k++)
+    h+=`<div class="fc" style="left:${-tl}px;top:${-side/2}px;width:${tl}px;height:${side+.6}px;transform-origin:100% 50%;
+      background:linear-gradient(90deg,#2a2a2a 0 22%,#e6c896 22%,#d4ae74);clip-path:polygon(0 50%,100% 0,100% 100%);${shade(0,light[k])};
+      transform:rotateX(${k*60}deg) translateZ(${A}px) rotateY(${-al}deg)"></div>`;
+  // marquinha escrita no corpo
+  h+=`<div class="fc" style="left:70px;top:${-side/2}px;width:60px;height:${side}px;transform:translateZ(${A+.2}px);font:bold 6px/7px 'Special Elite';color:rgba(40,30,0,.55);letter-spacing:1px">HB Nº2</div>`;
+  el.innerHTML=h;
+})();
+
+// estado da câmera de mão e do foco no login
+const dpool=document.getElementById('dpool');
+const ddof=document.getElementById('ddof'), ddefocus=document.getElementById('ddefocus');
+let dAim={x:0,y:0,rx:0,ry:0}, dAimV={x:0,y:0,rx:0,ry:0}, dAimT={x:0,y:0,rx:0,ry:0}, dAimNext=0, dLastL=-1, dfx=-1, dfy=-1, dDef=null, dDefNext=performance.now()+rnd(4000,8000);
+let dcx=0, dcy=0;
+function deskLoop(t){
+  if(!loginEl.isConnected || !dscene.isConnected) return;
+  const s=t/1000, nx=mx/innerWidth-.5, ny=my/innerHeight-.5;
+  // câmera na mão: reajustes de mira com mola + balanço orgânico + respiração + tremor fino
+  if(t>dAimNext){ dAimT={x:rnd(-8,8),y:rnd(-6,6),rx:rnd(-.6,.6),ry:rnd(-.8,.8)}; dAimNext=t+rnd(2500,6500); }
+  for(const q in dAim){ dAimV[q]+=(dAimT[q]-dAim[q])*.006 - dAimV[q]*.085; dAim[q]+=dAimV[q]; }
+  dcx+=(nx-dcx)*.05; dcy+=(ny-dcy)*.05;
+  const br=Math.sin(s*2*Math.PI/4.3);
+  const hx=dAim.x+fbm(s*.35,21)*5+fbm(s*7,26)*.3, hy=dAim.y+fbm(s*.3,22)*4+br*1.6+fbm(s*7.5,27)*.3;
+  const hrx=dAim.rx+fbm(s*.4,23)*.35+br*.12+dcy*-3, hry=dAim.ry+fbm(s*.38,24)*.45+dcx*4, hr=fbm(s*.33,25)*.4+fbm(s*6,28)*.03;
+  dscene.style.transform=`translate3d(${hx.toFixed(2)}px,${hy.toFixed(2)}px,${(fbm(s*.2,29)*6).toFixed(2)}px) rotateX(${hrx.toFixed(3)}deg) rotateY(${hry.toFixed(3)}deg) rotateZ(${hr.toFixed(3)}deg)`;
+  // a luminária pisca junto com a luz da sala (L), sem som
+  if(Math.abs(L-dLastL)>.02){
+    dLastL=L; const o=(.25+.75*L).toFixed(2);
+    dpool.style.opacity=o;
+  }
+  // foco segue o mouse (nítido em volta dele)
+  if(Math.abs(mx-dfx)>2||Math.abs(my-dfy)>2){ dfx=mx; dfy=my; ddof.style.setProperty('--fx',mx.toFixed(0)+'px'); ddof.style.setProperty('--fy',my.toFixed(0)+'px'); }
+  // desfoque periódico, como a câmera perdendo o foco
+  if(!dDef && t>dDefNext){ dDef={s:t}; dDefNext=t+rnd(7000,15000); }
+  if(dDef){
+    const e=t-dDef.s, v = e<260 ? e/260 : e<420 ? 1 : e<1150 ? 1-(e-420)/730 : (dDef=null,0);
+    ddefocus.style.opacity=v.toFixed(3);
+  }
+  requestAnimationFrame(deskLoop);
+}
+function fitZoom(){ loginEl.style.setProperty('--zk',Math.min(innerHeight*.78/460, innerWidth*.86/340, 1.6).toFixed(3)); }
+fitZoom(); addEventListener('resize',fitZoom);
+
+// som de lápis escrevendo (e de borracha ao apagar)
+function pencil(erase){
+  try{
+    const a=ac(); if(muted) return;
+    const dur=erase?rnd(.12,.2):rnd(.04,.1), n=Math.floor(a.sampleRate*dur), b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0);
+    let g=0;
+    for(let i=0;i<n;i++){ const t=i/n; if(Math.random()<.02) g=Math.random(); g*=.995; d[i]=(Math.random()*2-1)*(.3+g*.7)*Math.sin(Math.PI*t); }
+    const src=a.createBufferSource(); src.buffer=b; src.playbackRate.value=rnd(.85,1.15);
+    const bp=a.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=erase?1400:rnd(3200,4600); bp.Q.value=erase?.6:1.3;
+    const gn=a.createGain(); gn.gain.value=erase?.22:.16;
+    src.connect(bp).connect(gn).connect(master); src.start();
+  }catch(e){}
+}
+for(const inp of [lu,lp]) inp.addEventListener('keydown',e=>{
+  if(e.key.length===1) pencil(false);
+  else if(e.key==='Backspace'||e.key==='Delete') pencil(true);
+});
+
+// abrir a pasta: zoom na mesa + capa abre com som
+dfolder.addEventListener('click',()=>{
+  if(dOpen) return; dOpen=true;
+  try{ ac(); }catch(e){}
+  dfolder.classList.add('opened'); loginEl.classList.add('open');
+  paper(.5,.18);                                  // dedo pegando a capa
+  setTimeout(()=>paper(1,.6,false),250);          // capa abrindo (papelão arrastando)
+  setTimeout(()=>paper(.45,.14),1350);            // capa assenta na mesa
+  lu.disabled=lp.disabled=false;
+  setTimeout(()=>lu.focus({preventScroll:true}),1500);
+});
+
+/* ---- modo online: dados, fotos e anotações vêm do Supabase (só pra quem está logado) ---- */
+const agentEl=document.getElementById('agent');
+function setAgent(u){
+  CURU=u; agentEl.textContent='AGENTE: '+u.toUpperCase()+'  ·  sair';
+  agentEl.classList.add('cloud'); agentEl.title='sair da conta';
+}
+agentEl.addEventListener('click',async()=>{
+  if(!CURU) return;
+  if(!await flushSave() && !confirm('Há anotações sem salvar. Sair mesmo assim?')) return;
+  const {error}=await sb.auth.signOut();
+  if(error){ alert('Não foi possível sair. Tente novamente.'); return; }
+  pendingNotes.clear();
+  location.reload();
+});
+async function loadCloud(){
+  const {data:rows,error}=await sb.from('suspects').select('*').order('id');
+  if(error) throw error;
+  if(!rows.length) throw new Error('Quadro indisponível');
+  // fotos ficam num bucket privado: só gera link temporário pra quem está logado
+  const paths=rows.map(r=>r.img).filter(Boolean), urls={};
+  if(paths.length){
+    const {data:signed}=await sb.storage.from('fotos').createSignedUrls(paths,60*60*12);
+    (signed||[]).forEach(s=>{ if(s.signedUrl) urls[s.path]=s.signedUrl; });
+  }
+  suspects=rows.map(r=>({name:r.name, cMin:+r.c_min, cMax:+r.c_max, pot:+r.pot, img:urls[r.img]||''}));
+  const {data:notes,error:notesError}=await sb.from('notes').select('owner_login,girl,body');
+  if(notesError) throw notesError;
+  NOTES={}; (notes||[]).forEach(n=>{ (NOTES[n.owner_login] ||= {})[n.girl]=n.body; });
+  if(!cards.length) buildCards();
+  // anotações dos outros aparecem ao vivo
+  sb.channel('notas').on('postgres_changes',{event:'*',schema:'public',table:'notes'},p=>{
+    const n=p.new; if(!n || !n.owner_login || n.owner_login===CURU) return;
+    (NOTES[n.owner_login] ||= {})[n.girl]=n.body;
+    if(owner && owner.login===n.owner_login && page===n.girl && !flipping) renderRight(page);
+  }).subscribe();
+}
+
+function enter(user){
+  setAgent(user);
+  lu.blur(); lp.blur();
+  loginEl.classList.add('leaving');               // escurece com leve zoom e blur
+  slide();
+  setTimeout(()=>{                                // tudo preto: troca de cena
+    dscene.remove(); document.querySelector('.dhint')?.remove();
+    loginEl.classList.add('reveal');              // o preto vai sumindo e mostra o quadro
+    startAmbient();
+  },1300);
+  setTimeout(()=>loginEl.remove(),3300);
+}
+lform.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!dOpen || lform._busy) return;
+  const u=lu.value.trim().toLowerCase();
+  if(!sb){
+    lerr.textContent='O login está indisponível. Recarregue a página para tentar de novo.';
+    lerr.classList.add('on');
+    return;
+  }
+  lform._busy=true;
+  lerr.textContent='verificando...'; lerr.classList.add('on');
+  try{
+    const {error}=await sb.auth.signInWithPassword({email:u+EMAIL_DOMAIN, password:lp.value});
+    if(error){
+      lerr.textContent=error.code==='invalid_credentials' || error.status===400 ? 'acesso negado!' : 'Falha no login. Tente novamente.';
+      pencil(true); setTimeout(()=>pencil(true),140);
+      lp.value=''; lp.focus();
+      lform.classList.remove('shake'); void lform.offsetWidth; lform.classList.add('shake');
+      return;
+    }
+    await loadCloud();
+    lerr.classList.remove('on'); enter(u);
+  }catch{
+    lerr.textContent='Não foi possível carregar o quadro. Tente novamente.';
+  }finally{
+    lform._busy=false;
+  }
+});
+
+async function restoreSession(){
+  if(sb){
+    try{
+      const {data}=await sb.auth.getSession(), session=data && data.session;
+      if(session){
+        await loadCloud();
+        loginEl.remove(); setAgent(session.user.email.split('@')[0]);
+        return;
+      }
+    }catch{
+      lerr.textContent='Não foi possível carregar o quadro. Tente novamente.';
+      lerr.classList.add('on');
+    }
+  }
+  requestAnimationFrame(deskLoop);
+}
+
+/* ================= DESCER ATÉ A MESA ================= */
+const hintEl=document.getElementById('scrollhint');
+function setView(v){
+  if(v===view || H || document.body.classList.contains('focus') || document.body.classList.contains('reading')) return;
+  view=v; hintEl.classList.toggle('up',v===1); hintEl.title=v?'voltar pro quadro':'descer até a mesa';
+  slide();
+}
+hintEl.addEventListener('click',e=>{ e.stopPropagation(); setView(view?0:1); });
+addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)<15) return; setView(e.deltaY>0?1:0); },{passive:true});
+addEventListener('keydown',e=>{ if(H || dosEl.classList.contains('on') || e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA') return;
+  if(e.key==='ArrowDown') setView(1); if(e.key==='ArrowUp') setView(0); });
+
+/* ================= ARQUIVOS: 3 PASTAS + ANOTAÇÕES ================= */
+const OWNERS=[ {login:'lildicc',name:'Nashiru'}, {login:'pluver',name:'Pluver'}, {login:'amorim',name:'Amorim'} ];
+const dosEl=document.getElementById('dossier'), pickEl=document.getElementById('pick'), bookEl=document.getElementById('book');
+const spread=document.getElementById('spread'), bTxt=document.getElementById('bTxt');
+let owner=null, page=0, saveT=null;
+let NOTES={};
+const pendingNotes=new Map();
+let activeSave=null, saveFailed=false;
+
+// as 3 pastas da pilha na mesa (de cima pra baixo: Nashiru, Pluver, Amorim)
+const AFS=['.a1','.a2','.a3'].map(c=>document.querySelector('.archive '+c));
+const AFROT=[0,-3,4];
+let pickBusy=false;
+OWNERS.forEach((o,i)=>{
+  const f=document.createElement('div'); f.className='pf'; f.style.visibility='hidden';
+  f.innerHTML=`<div class="psh2"></div><div class="pback"></div><div class="ptab"><span>${o.name}</span></div>
+    <div class="ppaper"></div><div class="ppaper b"></div>
+    <div class="edge er"></div><div class="edge el"></div><div class="edge eb"></div>
+    <div class="pfront"><div class="lbl">${o.name}</div><div class="you"></div><div class="str"></div></div>`;
+  f.addEventListener('mouseenter',()=>{ if(o.st==='float'){ o.hov=true; f.classList.add('hov'); } });
+  f.addEventListener('mouseleave',()=>{ o.hov=false; f.classList.remove('hov'); });
+  f.addEventListener('click',e=>{ e.stopPropagation(); if(o.st==='float' && !pickBusy) openBook(o); });
+  o.el=f; o.i=i; o.st='desk'; o.hv=0; pickEl.appendChild(f);
+});
+function centerPick(){ const r=pickEl.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height*.52]; }
+// pose de cada pasta deitada na mesa (de onde ela sai / pra onde volta)
+function deskPose(i){
+  const r=AFS[i].getBoundingClientRect(), [cx,cy]=centerPick(), W=OWNERS[i].el.offsetWidth||200;
+  return {x:r.left+r.width/2-cx, y:r.top+r.height/2-cy, z:0, s:Math.max(.25,r.width/W*.95), rx:64, ry:0, rz:AFROT[i]};
+}
+// pose final: a do meio reta, as dos lados viradas na diagonal
+function slotPose(i){ const k=i-1, sp=Math.min(290, innerWidth*.29); return {x:k*sp, y:0, z:-Math.abs(k)*60, s:1, rx:5, ry:-k*40, rz:k*1.5}; }
+const lerpPose=(a,b,e)=>({x:lerp(a.x,b.x,e),y:lerp(a.y,b.y,e),z:lerp(a.z,b.z,e),s:lerp(a.s,b.s,e),rx:lerp(a.rx,b.rx,e),ry:lerp(a.ry,b.ry,e),rz:lerp(a.rz,b.rz,e)});
+
+function dossierLoop(t){
+  if(!dosEl.classList.contains('on')) return;
+  const now=performance.now();
+  for(const o of OWNERS){
+    if(o.st==='desk'){ continue; }
+    let P;
+    if(o.st==='in' || o.st==='out' || o.st==='gather'){
+      const k=Math.min(1,(now-o.t0)/o.dur), e=ease(k);
+      P=lerpPose(o.from,o.to,e);
+      if(o.st==='in'){ P.z+=Math.sin(e*Math.PI)*140; P.ry+=Math.sin(e*Math.PI)*-12; }   // arco: levanta da mesa e vem
+      if(o.st==='out'){
+        P.z+=Math.sin(e*Math.PI)*60;
+        // no finalzinho a pasta voando se funde com a pasta de verdade na mesa (sem corte)
+        const f=Math.min(1,Math.max(0,(k-.62)/.38));
+        o.el.style.opacity=(1-f).toFixed(3); AFS[o.i].style.opacity=f.toFixed(3);
+      }
+      if(k>=1){
+        if(o.st==='in') o.st='float';
+        else if(o.st==='gather') o.st='stacked';
+        else { o.st='desk'; o.el.style.visibility='hidden'; o.el.style.opacity=''; AFS[o.i].style.opacity=''; if(OWNERS.every(q=>q.st==='desk')) finishClose(); continue; }
+      }
+    } else if(o.st==='stacked'){ P={...o.to}; }
+    else {   // flutuando de leve
+      const T=t/1000, i=o.i;
+      P={...o.to};
+      P.y+=Math.sin(T*.75+i*2.1)*7; P.rx+=Math.sin(T*.6+i)*2.4; P.ry+=Math.sin(T*.52+i*1.3)*3; P.rz+=Math.sin(T*.47+i*.7)*1.1;
+    }
+    o.hv+=((o.hov&&o.st==='float'?1:0)-o.hv)*.15;
+    P.s*=1+o.hv*.06; P.z+=o.hv*30; P.y-=o.hv*8;
+    o.cur=P;
+    o.el.style.transform=`translate3d(${P.x.toFixed(1)}px,${P.y.toFixed(1)}px,${P.z.toFixed(1)}px) rotateX(${P.rx.toFixed(2)}deg) rotateY(${P.ry.toFixed(2)}deg) rotateZ(${P.rz.toFixed(2)}deg) scale(${P.s.toFixed(4)})`;
+  }
+  requestAnimationFrame(dossierLoop);
+}
+function openPick(){
+  if(pickBusy || dosEl.classList.contains('on')) return;
+  pickBusy=true;
+  OWNERS.forEach(o=>{
+    o.el.querySelector('.you').textContent = o.login===CURU ? '(sua pasta)' : '';
+    const W=o.el.offsetWidth||200; o.el.style.marginLeft=-W/2+'px'; o.el.style.marginTop=-(W/.78)/2+'px';
+  });
+  bookEl.classList.remove('on'); pickEl.style.visibility='visible';
+  dosEl.classList.remove('leaving'); dosEl.classList.add('on'); document.body.classList.add('reading');
+  requestAnimationFrame(dossierLoop);
+  // uma de cada vez: sai do topo da pilha e vem até a câmera
+  OWNERS.forEach((o,i)=>setTimeout(()=>{
+    o.from=deskPose(i); o.to=slotPose(i); o.t0=performance.now(); o.dur=950; o.st='in';
+    AFS[i].style.transition='opacity .25s'; AFS[i].style.opacity=0; setTimeout(()=>AFS[i].style.transition='',300);
+    o.el.style.opacity=''; o.el.style.visibility='visible';
+    o.el.style.transform=''; paper(.75,.32,false);
+  }, i*260));
+  setTimeout(()=>pickBusy=false, 2*260+950);
+}
+function closeDossier(){
+  if(BK){ if(BK.phase==='held' && !pickBusy) backToFolders(()=>closeDossier()); return; }   // primeiro fecha a pasta aberta
+  if(pickBusy || !dosEl.classList.contains('on')) return;
+  flushSave(); owner=null; pickBusy=true;
+  bookEl.classList.remove('on'); pickEl.style.visibility='visible';
+  dosEl.classList.add('leaving');
+  // 1) as 3 se juntam numa pilha na frente da câmera
+  const t0=performance.now();
+  OWNERS.forEach(o=>{
+    if(o.st==='desk') return;
+    o.hov=false; o.el.classList.remove('hov');
+    o.from={...(o.cur||slotPose(o.i))};
+    o.to={x:(o.i-1)*6, y:20-o.i*5, z:-o.i*14, s:.82, rx:18, ry:0, rz:AFROT[o.i]};
+    o.t0=t0; o.dur=520; o.st='gather';
+  });
+  paper(.7,.35,false);
+  // 2) a pilha desce junta até a mesa e se encaixa na pilha de verdade
+  setTimeout(()=>{
+    const t1=performance.now();
+    OWNERS.forEach(o=>{
+      if(o.st==='desk') return;
+      o.from={...(o.cur||o.to)}; o.to=deskPose(o.i); o.t0=t1; o.dur=900; o.st='out';
+      AFS[o.i].style.transition='none'; AFS[o.i].style.opacity=0;
+    });
+    paper(.45,.3,false);
+  },580);
+}
+function finishClose(){
+  dosEl.classList.remove('on','leaving'); document.body.classList.remove('reading');
+  pickBusy=false; paper(.4,.12);
+}
+/* ---- pasta aberta em 3D ---- */
+const bk3d=document.getElementById('bk3d'), coverEl=document.getElementById('cover'), leafEl=document.getElementById('leaf');
+const leftPg=document.getElementById('leftPg'), leafF=document.getElementById('leafF'), leafB=document.getElementById('leafB');
+let BK=null;            // estado do livro: {phase, t0, dur, from, to, o}
+let flipping=false;
+function bookSize(){
+  const P=Math.min(440, innerWidth*.42, innerHeight*.78*.79), Hh=P/.79;
+  bookEl.style.setProperty('--P',P.toFixed(0)+'px'); bookEl.style.setProperty('--H',Hh.toFixed(0)+'px');
+  return [P,Hh];
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function leftHTML(i){
+  const s=suspects[i];
+  return `<div class="owner">PASTA DE ${esc(owner.name.toUpperCase())}</div><div class="tape"></div>
+    <div class="pol"><div class="ph" style="${s.img?`background-image:url('${s.img}')`:''}"></div><div class="nm">${esc(s.name)}</div></div>`;
+}
+function noteOf(i){ return (NOTES[owner.login]||{})[i]||''; }
+function rightStaticHTML(i){
+  const t=noteOf(i), mine=owner.login===CURU;
+  return `<div class="head">Informações:</div><div class="ta ${t?'':'empty'}">${t?esc(t):(mine?'escreva aqui o que você descobriu...':'(nada anotado ainda)')}</div>
+    <div class="cnt">${i+1} / ${suspects.length}</div>`;
+}
+function renderLeft(i){ leftPg.innerHTML=leftHTML(i); }
+function renderRight(i){
+  const mine=owner.login===CURU;
+  bTxt.value=noteOf(i); bTxt.readOnly=!mine;
+  bTxt.placeholder = mine ? 'escreva aqui o que você descobriu...' : '(nada anotado ainda)';
+  showNoteStatus();
+  document.getElementById('bCnt').textContent=(i+1)+' / '+suspects.length;
+}
+function showNoteStatus(){
+  const status=document.getElementById('bRo');
+  if(owner?.login===CURU){
+    status.textContent=saveFailed && pendingNotes.has(page) ? 'Falha ao salvar. Edite a nota ou reconecte-se para tentar de novo.' : '';
+  }else{
+    status.textContent=owner ? `só ${owner.name} escreve aqui` : '';
+  }
+}
+function renderPage(){ renderLeft(page); renderRight(page); }
+
+// pose do livro: fechado (do tamanho/posição da pasta que flutuava) → aberto no centro
+function poseFromFolder(o){
+  const [P]=bookSize(), r=o.el.getBoundingClientRect(), [cx,cy]=centerPick();
+  const W=o.el.offsetWidth||200, c=o.cur||slotPose(o.i), sc=W/(P+14);
+  return {x:r.left+r.width/2-cx-(P/2)*sc, y:r.top+r.height/2-cy, z:c.z||0, s:sc, rx:c.rx||0, ry:c.ry||0, rz:c.rz||0};
+}
+const OPEN_POSE={x:0,y:0,z:0,s:1,rx:7,ry:0,rz:0};
+function bookLoop(t){
+  if(!BK) return;
+  const now=performance.now(), s=t/1000;
+  let P;
+  if(BK.phase==='in'||BK.phase==='out'){
+    const k=Math.min(1,(now-BK.t0)/BK.dur), e=ease(k);
+    P=lerpPose(BK.from,BK.to,e); P.z+=Math.sin(e*Math.PI)*120;
+    if(k>=1){
+      if(BK.phase==='in'){ BK.phase='held'; }
+      else { finishBookBack(); return; }
+    }
+  } else {
+    // aberto: flutua de leve e inclina um pouquinho pro lado do mouse
+    const nx=mx/innerWidth-.5, ny=my/innerHeight-.5;
+    BK.tx=lerp(BK.tx||0,ny*-5,.05); BK.ty=lerp(BK.ty||0,nx*7,.05);
+    P={...OPEN_POSE}; P.y+=Math.sin(s*.8)*4; P.rx+=BK.tx+Math.sin(s*.6)*1.2; P.ry+=BK.ty+Math.sin(s*.5)*1.4;
+  }
+  BK.cur=P;
+  bk3d.style.transform=`translate3d(${P.x.toFixed(1)}px,${P.y.toFixed(1)}px,${P.z.toFixed(1)}px) rotateX(${P.rx.toFixed(2)}deg) rotateY(${P.ry.toFixed(2)}deg) rotateZ(${P.rz.toFixed(2)}deg) scale(${P.s.toFixed(4)})`;
+  requestAnimationFrame(bookLoop);
+}
+function openBook(o){
+  if(BK || pickBusy) return;
+  pickBusy=true; owner=o; page=0;
+  document.getElementById('coverLbl').textContent=o.name;
+  renderPage();
+  bookEl.classList.remove('open','ready');
+  BK={phase:'in', t0:performance.now(), dur:950, from:poseFromFolder(o), to:{...OPEN_POSE}, o};
+  coverEl.style.transition='none'; void coverEl.offsetWidth; coverEl.style.transition='';
+  bookEl.classList.add('on');
+  o.el.style.visibility='hidden';                          // a pasta vira o livro (mesma posição)
+  OWNERS.forEach(q=>{ if(q!==o) q.el.style.visibility='hidden'; });
+  document.querySelector('.pick .ptitle').style.opacity=0;
+  requestAnimationFrame(bookLoop);
+  paper(.8,.3,false);
+  setTimeout(()=>{ bookEl.classList.add('open'); paper(1,.7,false); },820);   // capa abre girando na dobra
+  setTimeout(()=>{ paper(.45,.15); bookEl.classList.add('ready'); pickBusy=false; },1950);
+}
+// "trocar de pasta": capa fecha, pasta volta pro lugar dela flutuando
+function backToFolders(then){
+  if(!BK || flipping || BK.phase!=='held') return;
+  flushSave(); pickBusy=true;
+  bookEl.classList.remove('ready','open'); paper(.9,.6,false);
+  setTimeout(()=>{
+    BK.phase='out'; BK.t0=performance.now(); BK.dur=800; BK.from={...BK.cur}; BK.to=poseFromFolder(BK.o); BK.then=then;
+  },1000);
+}
+function finishBookBack(){
+  const o=BK.o, then=BK.then;
+  bookEl.classList.remove('on'); BK=null; owner=null;
+  OWNERS.forEach(q=>q.el.style.visibility='visible');
+  document.querySelector('.pick .ptitle').style.opacity=1;
+  paper(.4,.12); pickBusy=false;
+  if(then) then();
+}
+
+// ---- virar página de verdade: uma folha gira na dobra ----
+function turn(dir){
+  if(!owner || flipping || !BK || BK.phase!=='held') return;
+  flushSave(); flipping=true;
+  const cur=page, nxt=(page+dir+suspects.length)%suspects.length;
+  bTxt.readOnly=true;
+  if(dir>0){ leafF.innerHTML=rightStaticHTML(cur); leafB.innerHTML=leftHTML(nxt); renderRight(nxt); }
+  else     { leafF.innerHTML=rightStaticHTML(nxt); leafB.innerHTML=leftHTML(cur); renderLeft(nxt); }
+  page=nxt; bTxt.readOnly=true;
+  const a0=dir>0?0:-180, a1=dir>0?-180:0, t0=performance.now(), dur=900;
+  const shades=leafEl.querySelectorAll('.shade');
+  leafEl.classList.add('on'); paper(.9,.45,false);
+  (function step(){
+    const k=Math.min(1,(performance.now()-t0)/dur), e=ease(k), a=lerp(a0,a1,e);
+    const lift=Math.sin(e*Math.PI);
+    // folha levanta da dobra, gira e curva um pouco (sombra mais forte no meio do giro)
+    leafEl.style.transform=`translateZ(${(2+lift*26).toFixed(1)}px) rotateY(${a.toFixed(2)}deg) skewY(${(lift*(dir>0?-2.5:2.5)).toFixed(2)}deg)`;
+    shades.forEach(sh=>sh.style.opacity=(lift*.9).toFixed(3));
+    if(k<1) return requestAnimationFrame(step);
+    renderPage();
+    leafEl.classList.remove('on'); leafEl.style.transform='';
+    paper(.35,.1); flipping=false;
+  })();
+}
+
+async function savePendingNotes(){
+  try{
+    while(pendingNotes.size){
+      const batch=Array.from(pendingNotes.values());
+      const {error}=await sb.from('notes').upsert(batch,{onConflict:'owner_login,girl'});
+      if(error) throw error;
+      for(const note of batch){
+        if(pendingNotes.get(note.girl)===note) pendingNotes.delete(note.girl);
+      }
+    }
+    saveFailed=false;
+    return true;
+  }catch{
+    saveFailed=true;
+    return false;
+  }finally{
+    showNoteStatus();
+  }
+}
+function flushSave(){
+  clearTimeout(saveT);
+  if(!activeSave && pendingNotes.size){
+    activeSave=savePendingNotes().finally(()=>{ activeSave=null; });
+  }
+  return activeSave || Promise.resolve(true);
+}
+bTxt.addEventListener('input',()=>{
+  if(!owner || owner.login!==CURU || flipping) return;
+  const body=bTxt.value;
+  (NOTES[CURU] ||= {})[page]=body;
+  pendingNotes.set(page,{owner_login:CURU, girl:page, body, updated_at:new Date().toISOString()});
+  clearTimeout(saveT); saveT=setTimeout(flushSave,400);
+});
+addEventListener('online',flushSave);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushSave(); });
+addEventListener('beforeunload',e=>{
+  if(pendingNotes.size){ flushSave(); e.preventDefault(); e.returnValue=''; }
+});
+bTxt.addEventListener('keydown',e=>{ if(bTxt.readOnly) return; if(e.key.length===1) pencil(false); else if(e.key==='Backspace'||e.key==='Delete') pencil(true); });
+document.getElementById('pprev').onclick=()=>turn(-1);
+document.getElementById('pnext').onclick=()=>turn(1);
+document.getElementById('bback').onclick=e=>{ e.stopPropagation(); backToFolders(); };
+document.getElementById('dclose').onclick=closeDossier;
+dosEl.addEventListener('click',e=>{ if(e.target===dosEl || e.target===pickEl) closeDossier(); });
+addEventListener('keydown',e=>{
+  if(!dosEl.classList.contains('on')) return;
+  if(e.key==='Escape') closeDossier();
+  if(e.target===bTxt) return;
+  if(e.key==='ArrowRight') turn(1);
+  if(e.key==='ArrowLeft') turn(-1);
+});
+document.getElementById('archive').addEventListener('click',e=>{ e.stopPropagation(); openPick(); });
+
+restoreSession();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
